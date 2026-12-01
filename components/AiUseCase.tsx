@@ -188,9 +188,10 @@ export default function AiUseCase() {
               subset (<code className="text-gray-800">profile</code>,{" "}
               <code className="text-gray-800">check_permissions</code>,{" "}
               <code className="text-gray-800">list_permissions</code>)—no token
-              minting, no account mutation. It&apos;s stdio-only and can&apos;t be
-              exposed over the network, and the model never escalates beyond the
-              bearer token&apos;s subject.
+              minting, no account mutation. It&apos;s built into the server at{" "}
+              <code className="text-gray-800">/mcp</code>, every call carries the
+              caller&apos;s own token bound to that endpoint, and the model never
+              escalates beyond that token&apos;s subject.
             </p>
           </div>
           <div className="lg:w-64 shrink-0">
