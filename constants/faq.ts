@@ -42,7 +42,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Does Authorizer have an MCP (Model Context Protocol) server?",
     answer:
-      "Yes. Authorizer ships a built-in MCP server that lets AI hosts like Claude Desktop, Claude Code, Cursor, or any MCP-compatible client call a curated, read-only subset of Authorizer's API as tools—profile, check_permissions, and list_permissions. This lets an agent ask \"is this user allowed to see this?\" before it retrieves or summarizes content. The server is stdio-only (it cannot be exposed over the network), credential-issuing and destructive operations are never exposed, and identity is pinned to the bearer token's subject, so a model can never escalate beyond it.",
+      "Yes. The Authorizer server has a built-in MCP endpoint: turn it on with --mcp-enabled and connect any MCP client that supports remote servers, such as Claude Code, to <your-url>/mcp. It exposes a curated, read-only subset of Authorizer's API as tools (profile, check_permissions and list_permissions), so an agent can ask \"is this user allowed to see this?\" before it retrieves or summarizes content. Every call is authenticated with the caller's own OAuth token, bound to that endpoint; credential-issuing and destructive operations are never exposed, and identity is pinned to the token's subject, so a model can never escalate beyond it.",
   },
   {
     question: "What APIs and SDKs does Authorizer provide?",

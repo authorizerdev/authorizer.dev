@@ -108,7 +108,7 @@ const features: {
 		label: 'BUILT-IN MCP SERVER',
 		icon: <FaPlug className="text-blue-500 text-2xl" />,
 		description:
-			'Expose read-only identity and permission tools to Claude Desktop, Claude Code, Cursor, and any MCP host—so AI agents can check access before they act. Stdio-only and safe by design.',
+			'Expose read-only identity and permission tools to Claude Code and any MCP client—so AI agents can check access before they act. Built into the server at /mcp, with every call made under the caller\'s own token.',
 		position: 13,
 		refs: [{ label: 'Model Context Protocol', href: REFS.mcp }],
 	},
