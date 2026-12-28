@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import alternatives from "../../constants/alternatives.json";
 import * as landing from "../../constants/landing";
+import { agentCard, CARD_FILES, mayaCard } from "../../lib/keycards";
 
 export const config = { runtime: "edge" };
 
@@ -32,10 +33,9 @@ export default function handler(req: Request) {
           padding: 72,
         }}
       >
-        <svg width="540" height="360" viewBox="0 0 600 400" style={{ position: "absolute", right: -130, bottom: 0 }}>
-          <path d="M200 0 L400 400 H0 Z" fill="#1240ff" />
-          <path d="M400 0 L600 400 H200 Z" fill="#8fe0ff" />
-          <path d="M300 200 L400 400 H200 Z" fill="#071f7a" />
+        <svg width="430" height="482" viewBox="0 0 100 112" style={{ position: "absolute", right: -100, top: 210 }}>
+          <path fillRule="evenodd" d={mayaCard} fill="#1240ff" />
+          <path fillRule="evenodd" d={agentCard(CARD_FILES.filter((f) => f.given))} fill="#8fe0ff" />
         </svg>
         <div style={{ display: "flex", alignItems: "center", gap: 22, fontSize: 40 }}>
           <svg width="68" height="68" viewBox="0 0 68 68">

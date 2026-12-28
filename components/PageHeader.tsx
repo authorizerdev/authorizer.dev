@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { SITE_URL } from "../constants/site";
-import { Overlap } from "./AccessMap";
+import { KeycardArt } from "./Keycards";
 import { CONTAINER } from "./ui";
 
 export interface Crumb {
@@ -53,7 +53,7 @@ export default function PageHeader({
             )}
           </ol>
         </nav>
-        <Overlap className="absolute -right-24 bottom-0 hidden w-[420px] lg:block" />
+        <KeycardArt className="absolute -right-10 top-14 hidden w-[380px] xl:block" />
         <h1 className="mt-12 max-w-3xl text-balance text-[40px] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-[60px]">
           {title}
         </h1>
