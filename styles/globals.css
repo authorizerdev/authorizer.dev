@@ -48,6 +48,38 @@ html {
 		animation: appear 300ms ease-out 900ms backwards;
 	}
 }
+/* AI section: one request, from sign-in to the answer. See useTrace. */
+@media (prefers-reduced-motion: no-preference) {
+	[data-trace='waiting'] :is(.trace-line, .trace-pop),
+	[data-trace='playing'] :is(.trace-line, .trace-pop) {
+		animation: 800ms linear backwards;
+	}
+	[data-trace] .trace-line {
+		animation-name: draw;
+	}
+	[data-trace] .trace-pop {
+		animation-name: pop;
+		animation-duration: 350ms;
+		animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	[data-trace='waiting'] :is(.trace-line, .trace-pop) {
+		animation-play-state: paused;
+	}
+	[data-trace='done'] :is(.trace-line, .trace-pop) {
+		animation: none;
+	}
+}
+@keyframes draw {
+	from {
+		transform: scaleX(0);
+	}
+}
+@keyframes pop {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
 @keyframes agent-in {
 	from {
 		transform: translateX(100px);
