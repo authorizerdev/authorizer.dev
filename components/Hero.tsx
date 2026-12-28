@@ -1,6 +1,6 @@
 import { REFS, START_PATH } from "../constants/links";
 import { compact, type SiteStats } from "../lib/stats";
-import AccessMap from "./AccessMap";
+import Keycards from "./Keycards";
 import DeployButton from "./DeployButton";
 import PromptBar from "./PromptBar";
 import { BUTTON, CONTAINER } from "./ui";
@@ -54,7 +54,7 @@ export default function Hero({ stats }: { stats: SiteStats }) {
             .
           </p>
         </div>
-        <AccessMap />
+        <Keycards />
       </div>
 
       <div className="border-y border-slate-200 bg-white">

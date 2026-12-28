@@ -6,8 +6,8 @@ module.exports = {
 	theme: {
 		extend: {
 			colors: {
-				// One blue family. The user is blue, the agent is sky, and the access they
-				// share is navy, as if two films overlapped. `band` is the section ground.
+				// One blue family: the user's card is blue, the agent's is sky, and
+				// `band` is the section ground.
 				blue: {
 					50: '#edf1ff',
 					500: '#4467ff',
@@ -16,7 +16,6 @@ module.exports = {
 					800: '#0a2699',
 				},
 				agent: '#8fe0ff',
-				shared: '#071f7a',
 				band: '#dcf4ff',
 				// Neutrals and ink lean towards the same navy.
 				slate: {
