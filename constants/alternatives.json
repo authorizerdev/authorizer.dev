@@ -8,26 +8,39 @@
       {
         "factor": "License",
         "authorizer": "Open source, Apache-2.0",
-        "them": "Proprietary, closed-source service",
-        "source": "https://auth0.com/docs/deploy-monitor/deployment-options"
+        "them": "Proprietary hosted service",
+        "source": "https://www.okta.com/content/dam/okta---digital/en_us/legal/msa-q1fy26-online-terms-2025-02.pdf"
       },
       {
         "factor": "Self-hosting",
         "authorizer": "Self-hosted: one Go binary or Docker image you run on your own infrastructure",
-        "them": "Not self-hostable: Public Cloud and Private Cloud deployments are managed by Auth0",
+        "them": "Hosted only: Public Cloud and Private Cloud deployments are managed by Auth0",
         "source": "https://auth0.com/docs/deploy-monitor/deployment-options"
       },
       {
         "factor": "Pricing",
         "authorizer": "Free and open source; you pay only for the infrastructure you run it on",
-        "them": "Paid plans priced by monthly active users (MAU)",
+        "them": "Free plan with a monthly active user (MAU) limit; paid plans priced by MAU",
         "source": "https://auth0.com/pricing"
+      },
+      {
+        "factor": "AI agents & MCP",
+        "authorizer": "Read-only MCP server and RFC 8693 delegation, where permission checks need both the agent and the user to be allowed; opt-in Client ID Metadata Documents and dynamic client registration",
+        "them": "Auth for MCP, included in the Free plan, and On-Behalf-Of token exchange; agent identities (Agent as Principal) in Early Access",
+        "source": "https://auth0.com/pricing",
+        "more": [
+          "https://auth0.com/docs/secure/call-apis-on-users-behalf/on-behalf-of-token-exchange",
+          "https://auth0.com/docs/ai-agents-mcp/agent-as-principal"
+        ]
       },
       {
         "factor": "OAuth 2.0 / OIDC",
         "authorizer": "OAuth 2.0 / OpenID Connect provider (authorization code + PKCE, client credentials, refresh, discovery, JWKS)",
-        "them": "OAuth 2.1 / OIDC",
-        "source": "https://auth0.com/ai/docs/mcp/auth-for-mcp"
+        "them": "OAuth 2.0 / OpenID Connect provider",
+        "source": "https://auth0.com/docs/authenticate/protocols/oauth",
+        "more": [
+          "https://auth0.com/docs/authenticate/protocols"
+        ]
       },
       {
         "factor": "SAML 2.0",
@@ -44,17 +57,13 @@
       {
         "factor": "Fine-grained authorization",
         "authorizer": "Embedded OpenFGA (Zanzibar-style ReBAC) in the same binary, including conditional, time-limited grants",
-        "them": "Auth0 FGA, a separate hosted ReBAC product based on OpenFGA",
-        "source": "https://docs.fga.dev/openfga-vs-auth0-fga"
-      },
-      {
-        "factor": "AI agents & MCP",
-        "authorizer": "Built-in MCP server; RFC 8693 delegation where every check requires both the agent and the user; RFC 9728 / RFC 8707 / Client ID Metadata Documents",
-        "them": "Auth for MCP and On-Behalf-Of token exchange; agent identity in tokens is in Early Access; Auth0 for AI Agents is a paid add-on",
-        "source": "https://auth0.com/docs/ai-agents-mcp/agents-as-principal/agent-identity-in-tokens"
+        "them": "Auth0 FGA, a separate hosted ReBAC service built on OpenFGA",
+        "source": "https://auth0.com/fine-grained-authorization"
       }
     ],
-    "themFit": "Teams that want a fully managed CIAM platform with enterprise SSO and SCIM, and accept Auth0-hosted deployment only."
+    "themFit": "Teams that want a fully managed CIAM platform with enterprise SSO and SCIM, and accept Auth0-hosted deployment only.",
+    "checked": "28 December 2026",
+    "kind": "hosted"
   },
   {
     "slug": "clerk",
@@ -65,8 +74,11 @@
       {
         "factor": "License",
         "authorizer": "Open source, Apache-2.0",
-        "them": "SDKs are MIT-licensed; the service itself is not open source",
-        "source": "https://github.com/clerk/javascript"
+        "them": "SDKs are MIT-licensed; the hosted service is proprietary",
+        "source": "https://github.com/clerk/javascript",
+        "more": [
+          "https://clerk.com/legal/standard-terms"
+        ]
       },
       {
         "factor": "Self-hosting",
@@ -77,8 +89,14 @@
       {
         "factor": "Pricing",
         "authorizer": "Free and open source; you pay only for the infrastructure you run it on",
-        "them": "Billed on retained users (MRU), not MAU",
+        "them": "Free tier per app, measured in monthly retained users (MRU); paid plans add usage-based pricing",
         "source": "https://clerk.com/pricing"
+      },
+      {
+        "factor": "AI agents & MCP",
+        "authorizer": "Read-only MCP server and RFC 8693 delegation, where permission checks need both the agent and the user to be allowed; opt-in Client ID Metadata Documents and dynamic client registration",
+        "them": "Agent Authentication: OAuth for your MCP server with user consent, protected resource metadata and Client ID Metadata Documents; Agent Tasks in beta",
+        "source": "https://clerk.com/agent-authentication"
       },
       {
         "factor": "OAuth 2.0 / OIDC",
@@ -103,15 +121,11 @@
         "authorizer": "Embedded OpenFGA (Zanzibar-style ReBAC) in the same binary, including conditional, time-limited grants",
         "them": "Organization roles and custom permissions",
         "source": "https://clerk.com/docs/nextjs/guides/organizations/control-access/check-access"
-      },
-      {
-        "factor": "AI agents & MCP",
-        "authorizer": "Built-in MCP server; RFC 8693 delegation where every check requires both the agent and the user; RFC 9728 / RFC 8707 / Client ID Metadata Documents",
-        "them": "Guide for building an MCP server with Clerk OAuth, RFC 9728 metadata and Client ID Metadata Documents",
-        "source": "https://clerk.com/docs/nextjs/guides/ai/mcp/build-mcp-server"
       }
     ],
-    "themFit": "JavaScript and React apps that want hosted auth with prebuilt UI components and B2B organizations."
+    "themFit": "Web and mobile apps that want hosted auth with prebuilt UI components and B2B organizations.",
+    "checked": "28 December 2026",
+    "kind": "hosted"
   },
   {
     "slug": "keycloak",
@@ -128,8 +142,20 @@
       {
         "factor": "Self-hosting",
         "authorizer": "Self-hosted: one Go binary or Docker image you run on your own infrastructure",
-        "them": "Self-hosted; Red Hat offers no managed Keycloak service",
-        "source": "https://access.redhat.com/articles/7044244"
+        "them": "Self-hosted",
+        "source": "https://github.com/keycloak/keycloak"
+      },
+      {
+        "factor": "Pricing",
+        "authorizer": "Free and open source; you pay only for the infrastructure you run it on",
+        "them": "Free and open source; you run it on your own infrastructure",
+        "source": "https://github.com/keycloak/keycloak"
+      },
+      {
+        "factor": "AI agents & MCP",
+        "authorizer": "Read-only MCP server and RFC 8693 delegation, where permission checks need both the agent and the user to be allowed; opt-in Client ID Metadata Documents and dynamic client registration",
+        "them": "OAuth authorization server for MCP and agent chains; RFC 8693 token exchange supported, delegation (act claim) in preview; Client ID Metadata Documents and RFC 8707 experimental",
+        "source": "https://www.keycloak.org/2026/12/keycloak-as-authorization-server-for-multi-hop-delegation"
       },
       {
         "factor": "OAuth 2.0 / OIDC",
@@ -146,23 +172,19 @@
       {
         "factor": "SCIM 2.0",
         "authorizer": "Per-organization inbound SCIM 2.0 (RFC 7644)",
-        "them": "SCIM API is experimental (26.6, behind the scim-api feature flag)",
-        "source": "https://www.keycloak.org/2026/04/scim-as-experimental-feature"
+        "them": "SCIM API for users and groups, supported since 26.8; enabled per realm",
+        "source": "https://www.keycloak.org/docs/latest/release_notes/index.html"
       },
       {
         "factor": "Fine-grained authorization",
         "authorizer": "Embedded OpenFGA (Zanzibar-style ReBAC) in the same binary, including conditional, time-limited grants",
-        "them": "Built-in Authorization Services: role-, attribute-, user- and context-based policies and UMA",
+        "them": "Built-in Authorization Services: role-, attribute-, user-, context- and time-based policies, and UMA",
         "source": "https://www.keycloak.org/docs/latest/authorization_services/index.html"
-      },
-      {
-        "factor": "AI agents & MCP",
-        "authorizer": "Built-in MCP server; RFC 8693 delegation where every check requires both the agent and the user; RFC 9728 / RFC 8707 / Client ID Metadata Documents",
-        "them": "MCP authorization-server guide (newer MCP spec features experimental); RFC 8693 token exchange enabled by default",
-        "source": "https://www.keycloak.org/securing-apps/mcp-authz-server"
       }
     ],
-    "themFit": "Organizations that want a mature, self-operated, Java-based IAM with SAML and identity federation."
+    "themFit": "Organizations that want a self-operated, Java-based IAM server with SAML and identity federation.",
+    "checked": "28 December 2026",
+    "kind": "self"
   },
   {
     "slug": "supertokens",
@@ -179,14 +201,23 @@
       {
         "factor": "Self-hosting",
         "authorizer": "Self-hosted: one Go binary or Docker image you run on your own infrastructure",
-        "them": "Partially: some features need a license key, and the OAuth2 provider (unified login) is not in the self-hosted version",
-        "source": "https://supertokens.com/docs/authentication/unified-login/introduction"
+        "them": "Self-hostable core; paid features need a license key, and the OAuth2 provider (unified login) is managed-only",
+        "source": "https://supertokens.com/docs/deployment/self-host-supertokens",
+        "more": [
+          "https://supertokens.com/docs/authentication/unified-login/introduction"
+        ]
       },
       {
         "factor": "Pricing",
         "authorizer": "Free and open source; you pay only for the infrastructure you run it on",
-        "them": "Priced per monthly active user (MAU), with paid add-ons",
+        "them": "Self-hosted open-source features are free; the managed service is priced per monthly active user (MAU) above a free allowance; paid add-ons on both",
         "source": "https://supertokens.com/pricing"
+      },
+      {
+        "factor": "AI agents & MCP",
+        "authorizer": "Read-only MCP server and RFC 8693 delegation, where permission checks need both the agent and the user to be allowed; opt-in Client ID Metadata Documents and dynamic client registration",
+        "them": "MCP authentication in beta, Node SDK only, managed-only",
+        "source": "https://supertokens.com/docs/authentication/ai-authentication"
       },
       {
         "factor": "OAuth 2.0 / OIDC",
@@ -201,25 +232,27 @@
         "source": "https://supertokens.com/docs/authentication/enterprise/saml"
       },
       {
+        "factor": "SCIM 2.0",
+        "authorizer": "Per-organization inbound SCIM 2.0 (RFC 7644)",
+        "them": "Not provided out of the box; SCIM endpoints can be built on top",
+        "source": "https://supertokens.com/blog/scim-provisioning-explained"
+      },
+      {
         "factor": "Fine-grained authorization",
         "authorizer": "Embedded OpenFGA (Zanzibar-style ReBAC) in the same binary, including conditional, time-limited grants",
         "them": "User roles and permissions",
         "source": "https://supertokens.com/docs/additional-verification/user-roles/introduction"
-      },
-      {
-        "factor": "AI agents & MCP",
-        "authorizer": "Built-in MCP server; RFC 8693 delegation where every check requires both the agent and the user; RFC 9728 / RFC 8707 / Client ID Metadata Documents",
-        "them": "MCP authentication in beta, Node SDK only, managed-only",
-        "source": "https://supertokens.com/docs/authentication/ai-authentication"
       }
     ],
-    "themFit": "Apps that want an embeddable auth layer with an open-source core and managed add-ons."
+    "themFit": "Apps that want an embeddable auth layer with an open-source core and managed add-ons.",
+    "checked": "28 December 2026",
+    "kind": "self"
   },
   {
     "slug": "zitadel",
     "name": "Zitadel",
     "vendor": "ZITADEL",
-    "summary": "Zitadel and Authorizer are both Go servers you can self-host. Zitadel is AGPL-3.0 and also offered as SaaS; Authorizer is Apache-2.0 and adds embedded OpenFGA and an MCP server.",
+    "summary": "Zitadel and Authorizer are both Go servers you can self-host. Zitadel is AGPL-3.0 and also offered as a managed cloud. Authorizer is Apache-2.0 and self-hosted only, and it includes an OpenFGA engine and an MCP server.",
     "rows": [
       {
         "factor": "License",
@@ -230,14 +263,23 @@
       {
         "factor": "Self-hosting",
         "authorizer": "Self-hosted: one Go binary or Docker image you run on your own infrastructure",
-        "them": "Self-hostable (Docker Compose, Kubernetes/Helm; requires PostgreSQL) and available as managed cloud",
-        "source": "https://zitadel.com/docs/self-hosting/deploy/overview"
+        "them": "Self-hostable (Docker Compose, Kubernetes; requires PostgreSQL) and available as managed cloud",
+        "source": "https://github.com/zitadel/zitadel"
       },
       {
         "factor": "Pricing",
         "authorizer": "Free and open source; you pay only for the infrastructure you run it on",
-        "them": "Managed cloud priced per daily active user (DAU)",
+        "them": "Managed cloud has a free tier; paid plans include a quota of daily active users (DAU)",
         "source": "https://zitadel.com/pricing"
+      },
+      {
+        "factor": "AI agents & MCP",
+        "authorizer": "Read-only MCP server and RFC 8693 delegation, where permission checks need both the agent and the user to be allowed; opt-in Client ID Metadata Documents and dynamic client registration",
+        "them": "OAuth dynamic client registration for MCP clients (off by default); RFC 8693 token exchange and impersonation",
+        "source": "https://zitadel.com/docs/guides/integrate/dynamic-client-registration",
+        "more": [
+          "https://zitadel.com/docs/guides/integrate/token-exchange"
+        ]
       },
       {
         "factor": "OAuth 2.0 / OIDC",
@@ -260,29 +302,28 @@
       {
         "factor": "Fine-grained authorization",
         "authorizer": "Embedded OpenFGA (Zanzibar-style ReBAC) in the same binary, including conditional, time-limited grants",
-        "them": "Roles and delegated project grants",
-        "source": "https://zitadel.com/blog/fine-grained-authorization"
-      },
-      {
-        "factor": "AI agents & MCP",
-        "authorizer": "Built-in MCP server; RFC 8693 delegation where every check requires both the agent and the user; RFC 9728 / RFC 8707 / Client ID Metadata Documents",
-        "them": "RFC 8693 token exchange and impersonation; AI-agent identity patterns guide",
-        "source": "https://zitadel.com/docs/guides/integrate/token-exchange"
+        "them": "Role-based access control with delegated role management; Actions for custom code and token enrichment",
+        "source": "https://github.com/zitadel/zitadel"
       }
     ],
-    "themFit": "Multi-tenant B2B identity, either self-hosted under AGPL or used as SaaS."
+    "themFit": "Multi-tenant B2B identity, either self-hosted under AGPL or used as SaaS.",
+    "checked": "28 December 2026",
+    "kind": "self"
   },
   {
     "slug": "ory",
     "name": "Ory",
     "vendor": "Ory",
-    "summary": "Ory is a set of composable services (Kratos, Hydra, Keto) plus Ory Network; Authorizer puts authentication, OAuth/OIDC, enterprise SSO and OpenFGA authorization in one binary.",
+    "summary": "Ory is a set of composable servers (including Kratos, Hydra, Keto and Polis), self-hosted or managed on Ory Network. Authorizer puts authentication, OAuth/OIDC, enterprise SSO and OpenFGA authorization in one binary that you run yourself.",
     "rows": [
       {
         "factor": "License",
         "authorizer": "Open source, Apache-2.0",
-        "them": "Kratos, Hydra, Keto and Polis are Apache-2.0; SAML, SCIM and organization SSO need the commercial Ory Enterprise License",
-        "source": "https://github.com/ory/kratos"
+        "them": "Open-source servers (including Kratos, Hydra, Keto and Polis) are Apache-2.0; Ory Enterprise License and Ory Network are commercial",
+        "source": "https://www.ory.com/docs/oss/getting-started",
+        "more": [
+          "https://github.com/ory/polis"
+        ]
       },
       {
         "factor": "Self-hosting",
@@ -293,8 +334,17 @@
       {
         "factor": "Pricing",
         "authorizer": "Free and open source; you pay only for the infrastructure you run it on",
-        "them": "Ory Network priced per average daily active user (aDAU)",
+        "them": "Ory Network has a free developer plan; paid plans add usage priced by average daily active users (aDAU), machine-to-machine tokens and permission checks",
         "source": "https://www.ory.com/pricing"
+      },
+      {
+        "factor": "AI agents & MCP",
+        "authorizer": "Read-only MCP server and RFC 8693 delegation, where permission checks need both the agent and the user to be allowed; opt-in Client ID Metadata Documents and dynamic client registration",
+        "them": "Token exchange for agent delegation (Hydra), relationship-based permissions for agents (Keto), and Ory Agent Security plugins for AI coding agents",
+        "source": "https://www.ory.com/docs/solutions/solution-agentic",
+        "more": [
+          "https://www.ory.com/agent-security"
+        ]
       },
       {
         "factor": "OAuth 2.0 / OIDC",
@@ -305,28 +355,511 @@
       {
         "factor": "SAML 2.0",
         "authorizer": "Per-organization SAML 2.0 as Service Provider and as Identity Provider",
-        "them": "SAML Service Provider on select Enterprise plans",
-        "source": "https://www.ory.com/docs/kratos/organizations"
+        "them": "SAML single sign-on through Ory Polis (open source); on Ory Network, on select Enterprise plans",
+        "source": "https://github.com/ory/polis",
+        "more": [
+          "https://www.ory.com/docs/kratos/organizations"
+        ]
       },
       {
         "factor": "SCIM 2.0",
         "authorizer": "Per-organization inbound SCIM 2.0 (RFC 7644)",
-        "them": "Organization-level SCIM on Ory Network",
-        "source": "https://www.ory.com/docs/kratos/manage-identities/scim"
+        "them": "SCIM 2.0 directory sync through Ory Polis (open source); on Ory Network, on the Enterprise plan",
+        "source": "https://github.com/ory/polis",
+        "more": [
+          "https://www.ory.com/pricing"
+        ]
       },
       {
         "factor": "Fine-grained authorization",
         "authorizer": "Embedded OpenFGA (Zanzibar-style ReBAC) in the same binary, including conditional, time-limited grants",
         "them": "Ory Keto, an open-source Zanzibar (ReBAC) implementation, also offered as Ory Network Permissions",
         "source": "https://github.com/ory/keto"
+      }
+    ],
+    "themFit": "Teams that want composable, API-first identity components, self-hosted or on Ory Network.",
+    "checked": "28 December 2026",
+    "kind": "self"
+  },
+  {
+    "slug": "firebase-auth",
+    "name": "Firebase Authentication",
+    "vendor": "Google",
+    "summary": "Firebase Authentication is a Google-hosted sign-in service that integrates with other Firebase products, with SAML, generic OIDC and MFA available through an upgrade to Identity Platform. Authorizer is an open-source server you run yourself, with your users in your own database.",
+    "rows": [
+      {
+        "factor": "License",
+        "authorizer": "Open source, Apache-2.0",
+        "them": "Hosted service under the Google Cloud Platform Terms of Service",
+        "source": "https://firebase.google.com/terms"
+      },
+      {
+        "factor": "Self-hosting",
+        "authorizer": "Self-hosted: one Go binary or Docker image you run on your own infrastructure",
+        "them": "Google-hosted service",
+        "source": "https://firebase.google.com/support/privacy"
+      },
+      {
+        "factor": "Pricing",
+        "authorizer": "Free and open source; you pay only for the infrastructure you run it on",
+        "them": "No charge for most sign-in methods; with Identity Platform, a free quota of monthly active users (MAU), then paid; phone sign-in is billed per SMS",
+        "source": "https://firebase.google.com/pricing"
       },
       {
         "factor": "AI agents & MCP",
-        "authorizer": "Built-in MCP server; RFC 8693 delegation where every check requires both the agent and the user; RFC 9728 / RFC 8707 / Client ID Metadata Documents",
-        "them": "Guide to OAuth 2.1 for MCP with Hydra or Ory Network",
-        "source": "https://www.ory.com/blog/agentic-ai-security-mcp-oauth"
+        "authorizer": "Read-only MCP server and RFC 8693 delegation, where permission checks need both the agent and the user to be allowed; opt-in Client ID Metadata Documents and dynamic client registration",
+        "them": "Firebase MCP server (local, stdio) lets AI tools manage Firebase projects, including Authentication users",
+        "source": "https://firebase.google.com/docs/ai-assistance/mcp-server"
+      },
+      {
+        "factor": "OAuth 2.0 / OIDC",
+        "authorizer": "OAuth 2.0 / OpenID Connect provider (authorization code + PKCE, client credentials, refresh, discovery, JWKS)",
+        "them": "Sign-in with external OIDC providers, after upgrading to Identity Platform",
+        "source": "https://firebase.google.com/docs/auth/web/openid-connect"
+      },
+      {
+        "factor": "SAML 2.0",
+        "authorizer": "Per-organization SAML 2.0 as Service Provider and as Identity Provider",
+        "them": "SAML as Service Provider (SP-initiated flow only), after upgrading to Identity Platform",
+        "source": "https://firebase.google.com/docs/auth/web/saml"
+      },
+      {
+        "factor": "Fine-grained authorization",
+        "authorizer": "Embedded OpenFGA (Zanzibar-style ReBAC) in the same binary, including conditional, time-limited grants",
+        "them": "Custom claims and Firebase Security Rules for user- and role-based access",
+        "source": "https://firebase.google.com/docs/rules/rules-and-auth"
       }
     ],
-    "themFit": "Teams that want composable, API-first identity components, self-hosted or on Ory Network."
+    "themFit": "Web and mobile apps already built on Firebase or Google Cloud that want hosted sign-in with client SDKs and Security Rules integration.",
+    "checked": "28 December 2026",
+    "kind": "hosted"
+  },
+  {
+    "slug": "aws-cognito",
+    "name": "Amazon Cognito",
+    "vendor": "Amazon Web Services",
+    "summary": "Amazon Cognito is a managed AWS service that combines user pools for sign-in with identity pools that issue temporary AWS credentials. Authorizer is an open-source server you run yourself, with your users in your own database.",
+    "rows": [
+      {
+        "factor": "License",
+        "authorizer": "Open source, Apache-2.0",
+        "them": "Proprietary AWS service, used under the AWS Intellectual Property License",
+        "source": "https://aws.amazon.com/legal/aws-ip-license-terms/"
+      },
+      {
+        "factor": "Self-hosting",
+        "authorizer": "Self-hosted: one Go binary or Docker image you run on your own infrastructure",
+        "them": "Managed AWS service",
+        "source": "https://docs.aws.amazon.com/cognito/latest/developerguide/infrastructure-security.html"
+      },
+      {
+        "factor": "Pricing",
+        "authorizer": "Free and open source; you pay only for the infrastructure you run it on",
+        "them": "Usage-based: user pools priced by monthly active users (MAU) across Lite, Essentials and Plus tiers",
+        "source": "https://aws.amazon.com/cognito/pricing/"
+      },
+      {
+        "factor": "AI agents & MCP",
+        "authorizer": "Read-only MCP server and RFC 8693 delegation, where permission checks need both the agent and the user to be allowed; opt-in Client ID Metadata Documents and dynamic client registration",
+        "them": "Dynamic client registration and Client ID Metadata Documents for MCP clients and AI agents, plus token exchange; on the Essentials and Plus plans",
+        "source": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html"
+      },
+      {
+        "factor": "OAuth 2.0 / OIDC",
+        "authorizer": "OAuth 2.0 / OpenID Connect provider (authorization code + PKCE, client credentials, refresh, discovery, JWKS)",
+        "them": "User pools act as an OIDC identity provider and OAuth 2.0 authorization server",
+        "source": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+      },
+      {
+        "factor": "SAML 2.0",
+        "authorizer": "Per-organization SAML 2.0 as Service Provider and as Identity Provider",
+        "them": "SAML 2.0 as Service Provider",
+        "source": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+      },
+      {
+        "factor": "Fine-grained authorization",
+        "authorizer": "Embedded OpenFGA (Zanzibar-style ReBAC) in the same binary, including conditional, time-limited grants",
+        "them": "Through Amazon Verified Permissions, a separate AWS service using Cedar policies",
+        "source": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-authorization-with-avp.html"
+      }
+    ],
+    "themFit": "Teams building on AWS that want a managed user directory integrated with IAM, API Gateway and other AWS services.",
+    "checked": "28 December 2026",
+    "kind": "hosted"
+  },
+  {
+    "slug": "supabase-auth",
+    "name": "Supabase Auth",
+    "vendor": "Supabase",
+    "summary": "Supabase Auth and Authorizer are both open-source auth servers written in Go. Supabase Auth is part of the Supabase platform and works with Postgres Row Level Security; Authorizer is a standalone server that works with several databases and embeds OpenFGA.",
+    "rows": [
+      {
+        "factor": "License",
+        "authorizer": "Open source, Apache-2.0",
+        "them": "Open source, MIT",
+        "source": "https://raw.githubusercontent.com/supabase/auth/master/LICENSE"
+      },
+      {
+        "factor": "Self-hosting",
+        "authorizer": "Self-hosted: one Go binary or Docker image you run on your own infrastructure",
+        "them": "Self-hostable as part of the Supabase stack with Docker Compose; also available as a managed platform",
+        "source": "https://supabase.com/docs/guides/self-hosting"
+      },
+      {
+        "factor": "Pricing",
+        "authorizer": "Free and open source; you pay only for the infrastructure you run it on",
+        "them": "Managed platform: free plan with a monthly active user (MAU) quota; paid plans include a larger quota, then usage-based charges",
+        "source": "https://supabase.com/docs/guides/platform/manage-your-usage/monthly-active-users"
+      },
+      {
+        "factor": "AI agents & MCP",
+        "authorizer": "Read-only MCP server and RFC 8693 delegation, where permission checks need both the agent and the user to be allowed; opt-in Client ID Metadata Documents and dynamic client registration",
+        "them": "OAuth 2.1 authentication (beta) for MCP servers you build, with discovery and optional dynamic client registration",
+        "source": "https://supabase.com/docs/guides/auth/oauth-server/mcp-authentication",
+        "more": [
+          "https://supabase.com/docs/guides/auth/oauth-server/getting-started"
+        ]
+      },
+      {
+        "factor": "OAuth 2.0 / OIDC",
+        "authorizer": "OAuth 2.0 / OpenID Connect provider (authorization code + PKCE, client credentials, refresh, discovery, JWKS)",
+        "them": "Can act as an OAuth 2.1 / OIDC identity provider (beta)",
+        "source": "https://supabase.com/docs/guides/auth/oauth-server/getting-started"
+      },
+      {
+        "factor": "SAML 2.0",
+        "authorizer": "Per-organization SAML 2.0 as Service Provider and as Identity Provider",
+        "them": "SAML 2.0 SSO as Service Provider; on the managed platform, Pro plan and above",
+        "source": "https://supabase.com/docs/guides/auth/enterprise-sso/auth-sso-saml"
+      },
+      {
+        "factor": "Fine-grained authorization",
+        "authorizer": "Embedded OpenFGA (Zanzibar-style ReBAC) in the same binary, including conditional, time-limited grants",
+        "them": "Postgres Row Level Security policies, written in SQL",
+        "source": "https://supabase.com/docs/guides/database/postgres/row-level-security"
+      }
+    ],
+    "themFit": "Teams building on Supabase or Postgres that want auth, database and access policies in one platform, managed or self-hosted.",
+    "checked": "28 December 2026",
+    "kind": "self"
+  },
+  {
+    "slug": "workos",
+    "name": "WorkOS",
+    "vendor": "WorkOS",
+    "summary": "WorkOS is a hosted platform for adding enterprise SSO, directory sync and user management (AuthKit) to B2B apps. Authorizer is an open-source server you run yourself, with your users in your own database.",
+    "rows": [
+      {
+        "factor": "License",
+        "authorizer": "Open source, Apache-2.0",
+        "them": "Proprietary service under the WorkOS Terms of Service",
+        "source": "https://workos.com/legal/terms-of-service"
+      },
+      {
+        "factor": "Self-hosting",
+        "authorizer": "Self-hosted: one Go binary or Docker image you run on your own infrastructure",
+        "them": "Cloud-based, hosted service",
+        "source": "https://workos.com/legal/terms-of-service"
+      },
+      {
+        "factor": "Pricing",
+        "authorizer": "Free and open source; you pay only for the infrastructure you run it on",
+        "them": "AuthKit priced by active users with a free tier; SSO and Directory Sync priced per connection",
+        "source": "https://workos.com/pricing"
+      },
+      {
+        "factor": "AI agents & MCP",
+        "authorizer": "Read-only MCP server and RFC 8693 delegation, where permission checks need both the agent and the user to be allowed; opt-in Client ID Metadata Documents and dynamic client registration",
+        "them": "AuthKit as the OAuth authorization server for MCP servers, plus Agent Auth: scoped, revocable agent identities, including delegated access for a user (some flows in early access)",
+        "source": "https://workos.com/docs/agent-auth",
+        "more": [
+          "https://workos.com/docs/authkit/mcp"
+        ]
+      },
+      {
+        "factor": "OAuth 2.0 / OIDC",
+        "authorizer": "OAuth 2.0 / OpenID Connect provider (authorization code + PKCE, client credentials, refresh, discovery, JWKS)",
+        "them": "WorkOS Connect acts as an authorization server for other applications, built on OAuth 2.0 and OpenID Connect",
+        "source": "https://workos.com/docs/authkit/connect"
+      },
+      {
+        "factor": "SAML 2.0",
+        "authorizer": "Per-organization SAML 2.0 as Service Provider and as Identity Provider",
+        "them": "SSO with SAML and OIDC identity providers",
+        "source": "https://workos.com/docs/sso"
+      },
+      {
+        "factor": "SCIM 2.0",
+        "authorizer": "Per-organization inbound SCIM 2.0 (RFC 7644)",
+        "them": "SCIM 2.0 through Directory Sync",
+        "source": "https://workos.com/docs/integrations/scim"
+      },
+      {
+        "factor": "Fine-grained authorization",
+        "authorizer": "Embedded OpenFGA (Zanzibar-style ReBAC) in the same binary, including conditional, time-limited grants",
+        "them": "WorkOS FGA: hierarchical, resource-scoped roles and permissions that extend its RBAC",
+        "source": "https://workos.com/docs/fga"
+      }
+    ],
+    "themFit": "B2B SaaS teams that want hosted enterprise SSO and directory sync, with a self-serve Admin Portal for their customers' IT admins.",
+    "checked": "28 December 2026",
+    "kind": "hosted"
+  },
+  {
+    "slug": "fusionauth",
+    "name": "FusionAuth",
+    "vendor": "FusionAuth",
+    "summary": "FusionAuth is a commercial CIAM platform with a closed-source core and a free Community plan, available self-hosted or as FusionAuth Cloud; Authorizer is an Apache-2.0 self-hosted Go server with OpenFGA authorization and an MCP server built in.",
+    "rows": [
+      {
+        "factor": "License",
+        "authorizer": "Open source, Apache-2.0",
+        "them": "Closed-source core product; docs, client libraries and many components are open source",
+        "source": "https://fusionauth.io/license-faq"
+      },
+      {
+        "factor": "Self-hosting",
+        "authorizer": "Self-hosted: one Go binary or Docker image you run on your own infrastructure",
+        "them": "Self-hostable on-premises or in a private cloud, or hosted by FusionAuth",
+        "source": "https://fusionauth.io/platform/self-hosting"
+      },
+      {
+        "factor": "Pricing",
+        "authorizer": "Free and open source; you pay only for the infrastructure you run it on",
+        "them": "Free self-hosted Community plan; paid plans add features, with pricing that varies by monthly active users (MAU)",
+        "source": "https://fusionauth.io/pricing"
+      },
+      {
+        "factor": "AI agents & MCP",
+        "authorizer": "Read-only MCP server and RFC 8693 delegation, where permission checks need both the agent and the user to be allowed; opt-in Client ID Metadata Documents and dynamic client registration",
+        "them": "OAuth authorization server for MCP servers; Client ID Metadata Documents and token exchange (RFC 8693) on the Enterprise plan",
+        "source": "https://fusionauth.io/docs/authorization/mcp-server-access",
+        "more": [
+          "https://fusionauth.io/docs/authorization/token-exchange"
+        ]
+      },
+      {
+        "factor": "OAuth 2.0 / OIDC",
+        "authorizer": "OAuth 2.0 / OpenID Connect provider (authorization code + PKCE, client credentials, refresh, discovery, JWKS)",
+        "them": "OAuth 2.0 grants plus OpenID Connect Core",
+        "source": "https://fusionauth.io/docs/authentication/oauth/"
+      },
+      {
+        "factor": "SAML 2.0",
+        "authorizer": "Per-organization SAML 2.0 as Service Provider and as Identity Provider",
+        "them": "SAML v2 as Identity Provider and as Service Provider",
+        "source": "https://fusionauth.io/docs/authentication/act-as-an-idp/host-saml-idp"
+      },
+      {
+        "factor": "SCIM 2.0",
+        "authorizer": "Per-organization inbound SCIM 2.0 (RFC 7644)",
+        "them": "Inbound SCIM provisioning of users and groups; requires an Enterprise plan",
+        "source": "https://fusionauth.io/docs/users/provision/scim/"
+      },
+      {
+        "factor": "Fine-grained authorization",
+        "authorizer": "Embedded OpenFGA (Zanzibar-style ReBAC) in the same binary, including conditional, time-limited grants",
+        "them": "RBAC built in; ReBAC and ABAC through FusionAuth FGA by Permify, a separate engine you install yourself or have provisioned in FusionAuth Cloud (Enterprise plan)",
+        "source": "https://fusionauth.io/docs/authorization/fine-grained-authorization"
+      }
+    ],
+    "themFit": "Teams that want a commercially supported CIAM platform they can self-host or have hosted, and are comfortable with a closed-source core and plan-based features.",
+    "checked": "28 December 2026",
+    "kind": "self"
+  },
+  {
+    "slug": "authentik",
+    "name": "authentik",
+    "vendor": "Authentik Security",
+    "summary": "authentik is a self-hosted identity provider with an open-source core and a paid Enterprise edition, covering protocols such as LDAP, RADIUS and Kerberos alongside OIDC and SAML; Authorizer is an Apache-2.0 self-hosted Go auth server with embedded OpenFGA and a built-in MCP server.",
+    "rows": [
+      {
+        "factor": "License",
+        "authorizer": "Open source, Apache-2.0",
+        "them": "MIT-licensed core; code in the enterprise directory is under a separate license",
+        "source": "https://github.com/goauthentik/authentik/blob/main/LICENSE"
+      },
+      {
+        "factor": "Self-hosting",
+        "authorizer": "Self-hosted: one Go binary or Docker image you run on your own infrastructure",
+        "them": "Self-hosted only; the vendor does not currently offer a hosted version",
+        "source": "https://goauthentik.io/pricing/"
+      },
+      {
+        "factor": "Pricing",
+        "authorizer": "Free and open source; you pay only for the infrastructure you run it on",
+        "them": "Free open-source version; Enterprise is priced per user, with separate rates for workforce and customer accounts, billed annually",
+        "source": "https://goauthentik.io/pricing/"
+      },
+      {
+        "factor": "AI agents & MCP",
+        "authorizer": "Read-only MCP server and RFC 8693 delegation, where permission checks need both the agent and the user to be allowed; opt-in Client ID Metadata Documents and dynamic client registration",
+        "them": "RFC 8693 token exchange with delegation; an MCP server in the authentik Agent device software (early preview, Enterprise) gives AI clients user-approved access to protected applications",
+        "source": "https://docs.goauthentik.io/add-secure-apps/providers/oauth2/token_exchange/",
+        "more": [
+          "https://docs.goauthentik.io/endpoint-devices/authentik-agent/mcp-server/"
+        ]
+      },
+      {
+        "factor": "OAuth 2.0 / OIDC",
+        "authorizer": "OAuth 2.0 / OpenID Connect provider (authorization code + PKCE, client credentials, refresh, discovery, JWKS)",
+        "them": "OAuth 2.0 / OpenID Connect provider, and relying party for external providers",
+        "source": "https://docs.goauthentik.io/add-secure-apps/providers/oauth2/"
+      },
+      {
+        "factor": "SAML 2.0",
+        "authorizer": "Per-organization SAML 2.0 as Service Provider and as Identity Provider",
+        "them": "SAML as Identity Provider (SAML provider) and as Service Provider (SAML source)",
+        "source": "https://docs.goauthentik.io/users-sources/sources/protocols/saml/"
+      },
+      {
+        "factor": "SCIM 2.0",
+        "authorizer": "Per-organization inbound SCIM 2.0 (RFC 7644)",
+        "them": "SCIM 2.0 outbound provisioning to applications, and inbound provisioning through a SCIM source",
+        "source": "https://docs.goauthentik.io/add-secure-apps/providers/scim/"
+      },
+      {
+        "factor": "Fine-grained authorization",
+        "authorizer": "Embedded OpenFGA (Zanzibar-style ReBAC) in the same binary, including conditional, time-limited grants",
+        "them": "Policies, users and groups control access to applications; application entitlements manage authorization within an application",
+        "source": "https://docs.goauthentik.io/add-secure-apps/applications/manage_apps/",
+        "more": [
+          "https://docs.goauthentik.io/customize/policies/"
+        ]
+      }
+    ],
+    "themFit": "Teams that want a self-hosted identity provider for workforce SSO across many applications, including ones that rely on LDAP, RADIUS or proxy authentication.",
+    "checked": "28 December 2026",
+    "kind": "self"
+  },
+  {
+    "slug": "logto",
+    "name": "Logto",
+    "vendor": "Silverhand",
+    "summary": "Logto is an open-source identity platform available as Logto Cloud or self-hosted, with some features reserved for paid licenses or Logto Cloud; Authorizer is an Apache-2.0 self-hosted Go server with embedded OpenFGA and a built-in MCP server.",
+    "rows": [
+      {
+        "factor": "License",
+        "authorizer": "Open source, Apache-2.0",
+        "them": "Open source, MPL-2.0",
+        "source": "https://github.com/logto-io/logto/blob/master/LICENSE"
+      },
+      {
+        "factor": "Self-hosting",
+        "authorizer": "Self-hosted: one Go binary or Docker image you run on your own infrastructure",
+        "them": "Free to self-host as Logto OSS; some features are exclusive to Logto Cloud or need a paid self-hosted license",
+        "source": "https://docs.logto.io/logto-oss"
+      },
+      {
+        "factor": "Pricing",
+        "authorizer": "Free and open source; you pay only for the infrastructure you run it on",
+        "them": "Free open-source self-hosting, with paid self-hosted plans; Logto Cloud has a free tier, then usage-metered plans and add-ons",
+        "source": "https://logto.io/pricing/self-hosted",
+        "more": [
+          "https://logto.io/pricing"
+        ]
+      },
+      {
+        "factor": "AI agents & MCP",
+        "authorizer": "Read-only MCP server and RFC 8693 delegation, where permission checks need both the agent and the user to be allowed; opt-in Client ID Metadata Documents and dynamic client registration",
+        "them": "Authorization server for MCP servers and AI agents, with Client ID Metadata Documents, token exchange, and stored third-party tokens for agents",
+        "source": "https://logto.io/solutions/ai",
+        "more": [
+          "https://docs.logto.io/integrate-logto/third-party-applications/dynamic-apps"
+        ]
+      },
+      {
+        "factor": "OAuth 2.0 / OIDC",
+        "authorizer": "OAuth 2.0 / OpenID Connect provider (authorization code + PKCE, client credentials, refresh, discovery, JWKS)",
+        "them": "OIDC and OAuth 2.1 provider",
+        "source": "https://github.com/logto-io/logto"
+      },
+      {
+        "factor": "SAML 2.0",
+        "authorizer": "Per-organization SAML 2.0 as Service Provider and as Identity Provider",
+        "them": "SAML Identity Provider for applications, and enterprise SSO with external SAML or OIDC identity providers; both are paid add-ons on Logto Cloud",
+        "source": "https://logto.io/pricing"
+      },
+      {
+        "factor": "SCIM 2.0",
+        "authorizer": "Per-organization inbound SCIM 2.0 (RFC 7644)",
+        "them": "Logto says directory sync via SCIM is on the way",
+        "source": "https://logto.io/solutions/enterprise-ready"
+      },
+      {
+        "factor": "Fine-grained authorization",
+        "authorizer": "Embedded OpenFGA (Zanzibar-style ReBAC) in the same binary, including conditional, time-limited grants",
+        "them": "Role-based access control with global and organization-level roles; paid add-ons on Logto Cloud",
+        "source": "https://docs.logto.io/authorization/role-based-access-control",
+        "more": [
+          "https://logto.io/pricing"
+        ]
+      }
+    ],
+    "themFit": "Teams building SaaS products that want multi-tenant organizations and RBAC, with the choice of a managed cloud or a self-hosted open-source version.",
+    "checked": "28 December 2026",
+    "kind": "self"
+  },
+  {
+    "slug": "better-auth",
+    "name": "Better Auth",
+    "vendor": "Better Auth",
+    "summary": "Better Auth is an MIT-licensed TypeScript framework that you embed in your application or run as a standalone auth server, and extend through plugins. Authorizer is an Apache-2.0 Go server that applications in any language call over standard protocols and APIs.",
+    "rows": [
+      {
+        "factor": "License",
+        "authorizer": "Open source, Apache-2.0",
+        "them": "Open source, MIT",
+        "source": "https://github.com/better-auth/better-auth"
+      },
+      {
+        "factor": "Self-hosting",
+        "authorizer": "Self-hosted: one Go binary or Docker image you run on your own infrastructure",
+        "them": "Self-hosted TypeScript framework: run it inside your application or as a standalone auth server",
+        "source": "https://better-auth.com/docs/comparison"
+      },
+      {
+        "factor": "Pricing",
+        "authorizer": "Free and open source; you pay only for the infrastructure you run it on",
+        "them": "Framework is free; optional managed infrastructure (dashboard, audit logs, security) has free and paid plans",
+        "source": "https://better-auth.com/pricing"
+      },
+      {
+        "factor": "AI agents & MCP",
+        "authorizer": "Read-only MCP server and RFC 8693 delegation, where permission checks need both the agent and the user to be allowed; opt-in Client ID Metadata Documents and dynamic client registration",
+        "them": "MCP plugin makes your app an OAuth authorization server for MCP clients; a separate Agent Auth plugin, not yet stable, covers agent identity and scoped access",
+        "source": "https://better-auth.com/docs/plugins/mcp",
+        "more": [
+          "https://better-auth.com/docs/plugins/agent-auth"
+        ]
+      },
+      {
+        "factor": "OAuth 2.0 / OIDC",
+        "authorizer": "OAuth 2.0 / OpenID Connect provider (authorization code + PKCE, client credentials, refresh, discovery, JWKS)",
+        "them": "OAuth 2.1 / OpenID Connect provider through a plugin",
+        "source": "https://better-auth.com/docs/plugins/oauth-provider"
+      },
+      {
+        "factor": "SAML 2.0",
+        "authorizer": "Per-organization SAML 2.0 as Service Provider and as Identity Provider",
+        "them": "SAML 2.0 sign-in with external identity providers through the SSO plugin",
+        "source": "https://better-auth.com/docs/plugins/sso"
+      },
+      {
+        "factor": "SCIM 2.0",
+        "authorizer": "Per-organization inbound SCIM 2.0 (RFC 7644)",
+        "them": "Inbound SCIM 2.0 through a plugin",
+        "source": "https://better-auth.com/docs/plugins/scim"
+      },
+      {
+        "factor": "Fine-grained authorization",
+        "authorizer": "Embedded OpenFGA (Zanzibar-style ReBAC) in the same binary, including conditional, time-limited grants",
+        "them": "Role-based access control with custom permissions through the Organization plugin",
+        "source": "https://better-auth.com/docs/plugins/organization"
+      }
+    ],
+    "themFit": "TypeScript teams that want authentication in their own codebase, extended through plugins.",
+    "checked": "28 December 2026",
+    "kind": "self"
   }
 ]

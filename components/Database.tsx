@@ -1,138 +1,75 @@
 import Image from "next/image";
+import { useState } from "react";
+import { DATABASES } from "../constants/databases";
+import { DATABASE_SITES, REFS } from "../constants/links";
 import ExtLink from "./ExtLink";
-import { DATABASE_SITES } from "../constants/links";
+import { Code, CopyButton, Section } from "./ui";
 
-const databases: { label: keyof typeof DATABASE_SITES; img: string; position: number }[] = [
-  {
-    label: "MongoDB",
-    img: "/images/db/mongodb.svg",
-    position: 1,
-  },
-  {
-    label: "Cassandra",
-    img: "/images/db/cassandra.svg",
-    position: 2,
-  },
-  {
-    label: "PostgreSQL",
-    img: "/images/db/postgresql.svg",
-    position: 3,
-  },
-  {
-    label: "ArangoDB",
-    img: "/images/db/arangodb.svg",
-    position: 4,
-  },
-  {
-    label: "MySQL",
-    img: "/images/db/mysql.svg",
-    position: 5,
-  },
-  {
-    label: "SQLite",
-    img: "/images/db/sqlite.png",
-    position: 6,
-  },
-  {
-    label: "SQL Server",
-    img: "/images/db/sqlServer.svg",
-    position: 7,
-  },
-  {
-    label: "YugaByte",
-    img: "/images/db/yugabyteLogo.png",
-    position: 8,
-  },
-  {
-    label: "MariaDB",
-    img: "/images/db/mariadb.svg",
-    position: 9,
-  },
-  {
-    label: "PlanetScale",
-    img: "/images/db/planetscale.svg",
-    position: 10,
-  },
-  {
-    label: "Scylla",
-    img: "/images/db/scylla.svg",
-    position: 11,
-  },
-  {
-    label: "AWS DynamoDB",
-    img: "/images/db/aws_dynamodb.png",
-    position: 12,
-  },
-  {
-    label: "Couchbase",
-    img: "/images/db/couchbase.png",
-    position: 13,
-  },
-  {
-    label: "CockroachDB",
-    img: "/images/db/cockroachdb.png",
-    position: 14,
-  },
-  {
-    label: "SereneDB",
-    img: "/images/db/serenedb.svg",
-    position: 15,
-  },
-  {
-    label: "SurrealDB",
-    img: "/images/db/surrealdb.svg",
-    position: 16,
-  },
-];
+const link = "font-semibold text-blue-600 underline-offset-4 hover:underline";
 
 export default function Database() {
+  const [selected, setSelected] = useState(0);
+  const db = DATABASES[selected];
+
   return (
-    <div className="bg-slate-50 my-20">
-      <div className="container mx-auto max-w-7xl py-16 px-10">
-        <h2 className="font-roboto text-3xl sm:text-4xl font-semibold tracking-tight text-center text-gray-900">
-          Bring your own database
-        </h2>
-        <p className="mt-4 text-center text-lg text-gray-600 max-w-2xl mx-auto">
-          Your users live where your app already lives—17 SQL, NoSQL, and graph
-          databases supported out of the box.
-        </p>
-        <ul className="flex flex-wrap justify-center mt-10">
-          {databases.map((item) => (
-            <li key={item.position} className="m-3">
-              <ExtLink
-                href={DATABASE_SITES[item.label]}
-                title={item.label}
-                className="block h-20 w-40 rounded-xl border border-gray-200 bg-white p-4 shadow-sm hover:shadow-md hover:-translate-y-1 hover:border-blue-200 transition-all duration-200"
-              >
-                <div className="relative h-full w-full">
-                  <Image
-                    src={item.img}
-                    alt={item.label}
-                    fill
-                    sizes="160px"
-                    style={{ objectFit: "contain" }}
-                    unoptimized
-                  />
-                </div>
-              </ExtLink>
-            </li>
+    <Section
+      id="databases"
+      title="Works with the database you already run"
+      lead="Pick one of 17 databases to see how to connect it. Users stay in your database, under the backups and access rules you already have."
+    >
+      <fieldset>
+        <legend className="sr-only">Choose a database</legend>
+        <div className="grid grid-cols-3 gap-px overflow-hidden rounded-t-xl border border-slate-200 bg-slate-200 lg:grid-cols-6">
+          {DATABASES.map((d, i) => (
+            <label
+              key={d.label}
+              className="relative flex h-20 cursor-pointer items-center justify-center bg-white p-3 transition-colors hover:bg-slate-50 has-[:checked]:shadow-[inset_0_0_0_3px_#1240ff] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-8 has-[:focus-visible]:outline-slate-900 sm:h-24 sm:p-6"
+            >
+              <input
+                type="radio"
+                name="database"
+                checked={i === selected}
+                onChange={() => setSelected(i)}
+                className="absolute inset-0 cursor-pointer opacity-0"
+              />
+              {d.img ? (
+                <span className="relative block h-full w-full">
+                  <Image src={d.img} alt={d.label} fill sizes="160px" className="object-contain" unoptimized={d.img.endsWith(".svg")} />
+                </span>
+              ) : (
+                <span className="text-center text-sm font-semibold text-slate-700 sm:text-base">{d.label}</span>
+              )}
+            </label>
           ))}
-        </ul>
-        <div className="flex flex-wrap items-center justify-center gap-2 mt-10">
           <ExtLink
             href="https://github.com/authorizerdev/authorizer/issues/new?assignees=&labels=enhancement&template=feature_request.md&title="
-            className="text-white bg-blue-500 hover:bg-blue-400 font-medium rounded-lg text-lg px-8 py-4 shadow-sm hover:shadow-md transition-all duration-200"
+            className="flex h-20 items-center justify-center bg-white p-3 text-center text-sm font-semibold text-blue-600 hover:bg-slate-50 sm:h-24"
           >
-            Request new Database Support
-          </ExtLink>
-          <ExtLink
-            href="https://docs.authorizer.dev/core/databases"
-            className="text-blue-600 hover:text-blue-500 font-medium text-lg px-6 py-4 underline-offset-2 hover:underline"
-          >
-            Database setup docs →
+            Request a database
           </ExtLink>
         </div>
+      </fieldset>
+
+      <div className="rounded-b-xl border border-t-0 border-slate-200">
+        <div className="flex items-center justify-between gap-4 border-b border-slate-200 bg-slate-50 py-2 pl-5 pr-3">
+          <p aria-live="polite" className="text-sm text-slate-600">
+            <strong className="font-semibold text-slate-900">{db.label}.</strong> Use these in place of the two SQLite
+            settings in step 1.
+          </p>
+          <CopyButton key={db.label} text={db.flags} label={`Copy the ${db.label} settings`} />
+        </div>
+        <div key={db.label} className="db-flags">
+          <Code className="min-h-[148px]">{db.flags}</Code>
+        </div>
+        <p className="flex flex-wrap gap-x-6 gap-y-1 border-t border-slate-200 px-5 py-3 text-sm">
+          <a href={`${REFS.docs}/core/databases`} className={`${link} py-1`}>
+            All database settings
+          </a>
+          <ExtLink href={DATABASE_SITES[db.label]} className={`${link} py-1`}>
+            About {db.label}
+          </ExtLink>
+        </p>
       </div>
-    </div>
+    </Section>
   );
 }

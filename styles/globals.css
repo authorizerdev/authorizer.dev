@@ -2,9 +2,116 @@
 @tailwind components;
 @tailwind utilities;
 
-.authorizer-login input,
+html {
+	scroll-behavior: smooth;
+}
+
+:focus-visible {
+	outline: 2px solid #1240ff;
+	outline-offset: 2px;
+}
+
+/* A plain track: a filled one would look fullest when the agent has no access. */
+.agent-slider {
+	appearance: none;
+	background: linear-gradient(#5c6279, #5c6279) center / 100% 2px no-repeat;
+}
+.agent-slider::-webkit-slider-thumb {
+	appearance: none;
+	width: 28px;
+	height: 28px;
+	border: 2px solid #06113d;
+	border-radius: 50%;
+	background: #8fe0ff;
+}
+.agent-slider::-moz-range-thumb {
+	box-sizing: border-box;
+	width: 28px;
+	height: 28px;
+	border: 2px solid #06113d;
+	border-radius: 50%;
+	background: #8fe0ff;
+}
+
+/* Hero: the agent slides in and its share of the user's access opens up. */
+@media (prefers-reduced-motion: no-preference) {
+	.access-map :is(.map-agent, .map-shared) {
+		animation: 1100ms cubic-bezier(0.22, 1, 0.36, 1) 200ms backwards;
+	}
+	.access-map .map-agent {
+		animation-name: agent-in;
+	}
+	.access-map .map-shared {
+		animation-name: overlap;
+	}
+	.access-map .map-label {
+		animation: appear 300ms ease-out 900ms backwards;
+	}
+}
+/* AI section: one request, from sign-in to the answer. See useTrace. */
+@media (prefers-reduced-motion: no-preference) {
+	[data-trace='waiting'] :is(.trace-line, .trace-pop),
+	[data-trace='playing'] :is(.trace-line, .trace-pop) {
+		animation: 800ms linear backwards;
+	}
+	[data-trace] .trace-line {
+		animation-name: draw;
+	}
+	[data-trace] .trace-pop {
+		animation-name: pop;
+		animation-duration: 350ms;
+		animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	.db-flags {
+		animation: pop 250ms ease-out;
+	}
+	[data-trace='waiting'] :is(.trace-line, .trace-pop) {
+		animation-play-state: paused;
+	}
+	[data-trace='done'] :is(.trace-line, .trace-pop) {
+		animation: none;
+	}
+}
+@keyframes draw {
+	from {
+		transform: scaleX(0);
+	}
+}
+@keyframes pop {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+@keyframes agent-in {
+	from {
+		transform: translateX(100px);
+	}
+}
+@keyframes overlap {
+	from {
+		transform: scale(0);
+	}
+}
+@keyframes appear {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+	}
+}
+
 .authorizer-demo input {
-	border: 1px solid rgb(59 130 246 / var(--tw-bg-opacity, 1)) !important;
+	border: 1px solid #94a3b8 !important;
 }
 
 /*
@@ -14,7 +121,6 @@
  */
 .authorizer-demo {
 	width: 100%;
-	max-width: 100%;
 	overflow-x: hidden;
 }
 
@@ -23,10 +129,50 @@
 	width: 100%;
 }
 
+/* Comparison tables: one block per factor on phones, so nothing scrolls sideways. */
+@media (max-width: 639px) {
+	.stack-table thead {
+		display: none;
+	}
+	.stack-table tr,
+	.stack-table th,
+	.stack-table td {
+		display: block;
+		width: auto;
+	}
+	.stack-table tr {
+		padding: 16px 20px;
+	}
+	.stack-table th,
+	.stack-table td {
+		padding: 0;
+	}
+	.stack-table td {
+		margin-top: 8px;
+	}
+	.stack-table td::before {
+		content: attr(data-label);
+		display: block;
+		font-size: 13px;
+		font-weight: 600;
+		color: #1240ff;
+	}
+	.stack-table td:last-child::before {
+		color: #454b63;
+	}
+}
+
 /* Hide scrollbar on tab strips while keeping scroll functionality */
 .scrollbar-none::-webkit-scrollbar {
 	display: none;
 }
 .scrollbar-none {
 	scrollbar-width: none;
+}
+
+/* No ligatures in code: "--flag" and "://" must read exactly as typed. */
+pre,
+code,
+.font-mono {
+	font-variant-ligatures: none;
 }

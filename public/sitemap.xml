@@ -2,57 +2,94 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://authorizer.dev/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <priority>1.0</priority>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://authorizer.dev/ai-agents</loc>
-    <lastmod>2026-11-27</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://authorizer.dev/alternatives</loc>
-    <lastmod>2026-11-27</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://authorizer.dev/alternatives/auth0</loc>
-    <lastmod>2026-11-27</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://authorizer.dev/alternatives/authentik</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://authorizer.dev/alternatives/aws-cognito</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://authorizer.dev/alternatives/better-auth</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://authorizer.dev/alternatives/clerk</loc>
-    <lastmod>2026-11-27</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://authorizer.dev/alternatives/firebase-auth</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://authorizer.dev/alternatives/fusionauth</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://authorizer.dev/alternatives/keycloak</loc>
-    <lastmod>2026-11-27</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://authorizer.dev/alternatives/logto</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://authorizer.dev/alternatives/ory</loc>
-    <lastmod>2026-11-27</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://authorizer.dev/alternatives/supabase-auth</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://authorizer.dev/alternatives/supertokens</loc>
-    <lastmod>2026-11-27</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://authorizer.dev/alternatives/workos</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://authorizer.dev/alternatives/zitadel</loc>
-    <lastmod>2026-11-27</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://authorizer.dev/enterprise-sso</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://authorizer.dev/fine-grained-authorization</loc>
-    <lastmod>2026-11-27</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://authorizer.dev/machine-to-machine</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://authorizer.dev/mcp-auth</loc>
-    <lastmod>2026-11-27</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://authorizer.dev/passkeys-mfa</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://authorizer.dev/self-hosted-authentication</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>

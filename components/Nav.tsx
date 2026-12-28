@@ -1,100 +1,111 @@
-import { Menu, Transition } from "@headlessui/react";
+import { Menu, Popover, Transition } from "@headlessui/react";
 import Link from "next/link";
-import { FaDiscord, FaGithub, FaRegEdit } from "react-icons/fa";
-import { HiClipboardList, HiMenu } from "react-icons/hi";
+import { FaChevronDown, FaGithub } from "react-icons/fa";
+import { HiMenu } from "react-icons/hi";
+import { REFS, START_PATH } from "../constants/links";
+import { SOLUTIONS } from "../constants/nav";
 import Logo from "./Logo";
 
-const menuItems = [
-  {
-    id: `docs`,
-    label: `Docs`,
-    icon: <HiClipboardList />,
-    link: "https://docs.authorizer.dev",
-    isExternal: true,
-  },
-  {
-    id: `blog`,
-    label: `Blog`,
-    icon: <FaRegEdit />,
-    link: "https://blog.authorizer.dev",
-    isExternal: true,
-  },
-
-  {
-    id: `Discord`,
-    label: `Discord`,
-    icon: <FaDiscord />,
-    link: "https://discord.gg/Zv2D5h6kkK",
-    isExternal: true,
-  },
-  {
-    id: `github`,
-    label: `Github`,
-    icon: <FaGithub />,
-    link: "https://github.com/authorizerdev/authorizer",
-    isExternal: true,
-  },
+const LINKS = [
+  { label: "Compare", href: "/alternatives" },
+  { label: "Docs", href: REFS.docs },
+  { label: "Blog", href: REFS.blog },
+  { label: "Discord", href: REFS.discord },
 ];
+
+const linkClass = "text-[15px] font-medium text-slate-600 transition-colors hover:text-slate-900";
 
 export default function Nav() {
   return (
-    <nav className="bg-white/80 backdrop-blur-md border-b border-gray-200/80 shadow-sm px-4 py-4 fixed w-full z-50 top-0 left-0 right-0 md:px-0">
-      <div className="container flex flex-nowrap justify-between items-center mx-auto max-w-7xl">
-        <div>
-          <Link href="/" className="flex items-center">
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
+      <nav
+        aria-label="Main"
+        className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-8"
+      >
+        <div className="flex items-center gap-9">
+          <Link href="/" className="flex items-center gap-2.5 text-slate-900">
             <Logo />
-            <span className="self-center text-xl font-semibold whitespace-nowrap font-major-mono ml-2">
-              Authorizer
-            </span>
+            <span className="font-wordmark text-lg font-semibold">Authorizer</span>
           </Link>
-        </div>
-        <div className="flex justify-end md:justify-center w-1/2">
-          <div className="hidden md:flex">
-            {menuItems.map(({ id, label, icon, link, isExternal }) => (
-              <Link
-                href={link}
-                key={id}
-                className="flex items-center self-center text-gray-700 hover:text-blue-600 ml-5 transition-colors duration-200"
-                target={isExternal ? "_blank" : undefined}
-                rel={isExternal ? "noopener noreferrer" : undefined}
+          <div className="hidden items-center gap-7 lg:flex">
+            <Popover className="relative">
+              <Popover.Button className={`flex items-center gap-1.5 ${linkClass}`}>
+                Solutions <FaChevronDown className="text-[10px]" aria-hidden />
+              </Popover.Button>
+              <Transition
+                enter="transition duration-100 ease-out"
+                enterFrom="-translate-y-1 opacity-0"
+                enterTo="translate-y-0 opacity-100"
+                leave="transition duration-75 ease-in"
+                leaveFrom="opacity-100"
+                leaveTo="opacity-0"
               >
-                {icon} <span className="ml-1"> {label}</span>
+                <Popover.Panel className="absolute -left-4 top-9 w-[620px] rounded-xl border border-slate-200 bg-white p-3 shadow-lg">
+                  {({ close }) => (
+                    <ul className="grid grid-cols-2 gap-1">
+                      {SOLUTIONS.map((s) => (
+                        <li key={s.href}>
+                          <Link
+                            href={s.href}
+                            onClick={() => close()}
+                            className="block rounded-lg p-3 hover:bg-slate-50"
+                          >
+                            <span className="block text-sm font-semibold text-slate-900">{s.label}</span>
+                            <span className="mt-0.5 block text-sm text-slate-500">{s.blurb}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </Popover.Panel>
+              </Transition>
+            </Popover>
+            {LINKS.map((l) => (
+              <Link key={l.href} href={l.href} className={linkClass}>
+                {l.label}
               </Link>
             ))}
           </div>
-          <div className="block md:hidden">
-            <Menu as="div" className="ml-3 relative">
-              <Menu.Button className=" flex text-xl rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2">
-                <span className="sr-only">Menu</span>
-                <HiMenu />
-              </Menu.Button>
-              <Transition
-                enter="transition duration-100 ease-out"
-                enterFrom="transform scale-95 opacity-0"
-                enterTo="transform scale-100 opacity-100"
-                leave="transition duration-75 ease-out"
-                leaveFrom="transform scale-100 opacity-100"
-                leaveTo="transform scale-95 opacity-0"
-              >
-                <Menu.Items className="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg py-1 bg-white ring-1 ring-black ring-opacity-5 focus:outline-none">
-                  {menuItems.map(({ id, label, icon, link, isExternal }) => (
-                    <Menu.Item key={id}>
-                      <Link
-                        href={link}
-                        className="flex items-center self-center text-gray-700 hover:text-blue-600 px-4 py-2"
-                        target={isExternal ? "_blank" : undefined}
-                        rel={isExternal ? "noopener noreferrer" : undefined}
-                      >
-                        {icon} <span className="ml-1"> {label}</span>
-                      </Link>
-                    </Menu.Item>
-                  ))}
-                </Menu.Items>
-              </Transition>
-            </Menu>
-          </div>
         </div>
-      </div>
-    </nav>
+
+        <div className="flex items-center gap-3">
+          <a
+            href={REFS.github}
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-xl text-slate-600 hover:text-slate-900"
+            aria-label="Authorizer on GitHub"
+          >
+            <FaGithub />
+          </a>
+          <a
+            href={START_PATH}
+            className="hidden rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 sm:block"
+          >
+            Get started
+          </a>
+          <Menu as="div" className="relative lg:hidden">
+            <Menu.Button className="flex h-10 w-10 items-center justify-center rounded-lg text-2xl text-slate-900">
+              <span className="sr-only">Open menu</span>
+              <HiMenu />
+            </Menu.Button>
+            <Menu.Items className="absolute right-0 top-12 max-h-[75vh] w-72 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-lg focus:outline-none">
+              {[...SOLUTIONS, ...LINKS, { label: "Get started", href: START_PATH }].map((l) => (
+                <Menu.Item key={l.href}>
+                  {({ active }) => (
+                    <Link
+                      href={l.href}
+                      className={`block rounded-lg px-3 py-2.5 text-[15px] font-medium text-slate-800 ${
+                        active ? "bg-slate-100" : ""
+                      }`}
+                    >
+                      {l.label}
+                    </Link>
+                  )}
+                </Menu.Item>
+              ))}
+            </Menu.Items>
+          </Menu>
+        </div>
+      </nav>
+    </header>
   );
 }

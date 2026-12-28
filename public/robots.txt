@@ -1,4 +1,17 @@
+# authorizer.dev: all crawlers are welcome, including AI and answer-engine crawlers.
 User-agent: *
+Allow: /
+
+# Listed by name so the intent is unambiguous.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://authorizer.dev/sitemap.xml

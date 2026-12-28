@@ -26,12 +26,12 @@ function lastmod(files) {
 
 const routes = [];
 for (const f of readdirSync("pages")) {
-  if (!/\.(tsx|ts|jsx|js)$/.test(f) || f.startsWith("_") || f.startsWith("[")) continue;
+  if (!/\.(tsx|ts|jsx|js)$/.test(f) || f.startsWith("_") || f.startsWith("[") || f.startsWith("404")) continue;
   const name = f.replace(/\.(tsx|ts|jsx|js)$/, "");
   const path = name === "index" ? "/" : `/${name}`;
   const sources = [join("pages", f)];
   if (path === "/") sources.push("components", "constants");
-  else sources.push("constants/landing.ts", "components/LandingPage.tsx");
+  else sources.push("constants/landing.ts");
   routes.push({ path, sources });
 }
 
@@ -49,7 +49,6 @@ const urls = routes
     (r) => `  <url>
     <loc>${SITE}${r.path === "/" ? "/" : r.path}</loc>
     <lastmod>${lastmod(r.sources)}</lastmod>
-    <priority>${r.path === "/" ? "1.0" : "0.8"}</priority>
   </url>`
   )
   .join("\n");

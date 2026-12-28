@@ -1,140 +1,91 @@
+import Link from "next/link";
+import alternatives from "../constants/alternatives.json";
+import { Section } from "./ui";
+
 /**
- * Category-level positioning: Authorizer (self-hosted, open source) vs. the
- * hosted-identity-platform category. Named, brand-by-brand comparisons live on
- * dedicated /alternatives/* pages where that framing is on-intent—the homepage
- * stays competitor-free and belief-driven ("own your identity layer").
+ * Category-level comparison: self-hosted Authorizer against hosted identity
+ * platforms in general. Named, sourced comparisons live on /alternatives/*.
  */
 const rows = [
   {
-    factor: "Deployment",
-    authorizer: "Self-hosted on your cloud or VPC; you operate the service",
-    others: "Hosted SaaS you don't run; identity lives on vendor infrastructure",
+    factor: "Where it runs",
+    authorizer: "Your cloud, VPC or laptop; you operate it",
+    others: "The vendor's infrastructure; they operate it",
   },
   {
-    factor: "Data & residency",
-    authorizer: "User directory lives in your database (SQL, NoSQL, graph)",
-    others: "Typically vendor-managed user stores and dashboards",
+    factor: "Where users live",
+    authorizer: "Your own database",
+    others: "Typically a user store the vendor manages",
   },
   {
-    factor: "Pricing model",
-    authorizer: "Open source; pay for infra, not per-seat auth tax",
-    others: "Usage/seat/connection-based pricing that scales against you",
+    factor: "What you pay for",
+    authorizer: "Only the infrastructure it runs on",
+    others: "Usually usage, such as active users or SSO connections, often with a free tier",
   },
   {
-    factor: "Enterprise SSO (SAML/OIDC IdPs)",
-    authorizer:
-      "Per-organization SAML 2.0 (as Service Provider and Identity Provider), OIDC federation, SCIM 2.0 provisioning, and home-realm discovery built in",
-    others: "Mature multi-IdP SSO marketplaces and B2B org patterns",
+    factor: "Enterprise SSO",
+    authorizer: "SAML, OIDC and SCIM in the open-source server",
+    others: "Widely available, often on paid plans or priced per connection",
   },
   {
-    factor: "Drop-in UI",
-    authorizer: "Built-in login + headless APIs; React SDK available",
-    others: "Polished hosted components and universal login pages",
+    factor: "Permissions",
+    authorizer: "RBAC and OpenFGA in the same binary",
+    others: "Usually role-based; fine-grained authorization is sometimes a separate product",
   },
   {
-    factor: "Authorization model",
-    authorizer:
-      "RBAC plus relationship-based, fine-grained authorization (embedded OpenFGA/Zanzibar) in the same binary",
-    others: "Often RBAC by default; fine-grained authz as a separate paid add-on",
-  },
-  {
-    factor: "AI / RAG access control",
-    authorizer:
-      "Permission-aware retrieval: list a user's allow-list and pre-filter the vector search, fully self-hosted",
-    others: "Usually out of scope; you wire authorization into AI yourself",
-  },
-  {
-    factor: "APIs & SDKs",
-    authorizer:
-      "GraphQL, REST, and gRPC with SDKs for Go, JavaScript/TypeScript, and React (Python pre-release; Vue and Svelte in beta; Flutter in progress)",
-    others: "Mature REST/OIDC APIs and a broad SDK catalog",
+    factor: "AI agents",
+    authorizer: "Delegated tokens, agent-and-user checks and a read-only MCP server",
+    others: "Most can sign users in to MCP servers; some also offer delegated agent access",
   },
   {
     factor: "Best when",
-    authorizer:
-      "You need ownership, compliance-friendly data location, or deep backend control",
-    others:
-      "You want zero ops and fastest time-to-market on hosted identity",
+    authorizer: "You want to control where user data lives and what you run",
+    others: "You don't want to run an auth service yourself",
   },
 ];
 
 export default function CompareAlternatives() {
   return (
-    <section
-      className="container mx-auto max-w-7xl my-20 px-4 md:px-0"
-      aria-labelledby="compare-heading"
+    <Section
+      id="compare"
+      tone="muted"
+      title="How Authorizer differs from hosted identity platforms"
+      lead="A hosted platform runs auth for you and keeps your users on its side. With Authorizer you run one more service, and in return user data stays in your own database."
     >
-      <div className="text-center mb-12">
-        <h2
-          id="compare-heading"
-          className="font-roboto text-3xl sm:text-4xl font-semibold tracking-tight text-gray-900"
-        >
-          Authorizer vs hosted identity platforms
-        </h2>
-        <p className="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">
-          Hosted identity platforms give you dashboards, enterprise SSO
-          marketplaces, and batteries-included UI—in exchange for running your
-          most sensitive infrastructure on someone else&apos;s servers and paying
-          a per-seat auth tax as you grow. Authorizer is a different tradeoff:{" "}
-          <span className="font-semibold text-gray-800">
-            open source and self-hosted
-          </span>{" "}
-          so authentication runs where you run your product—and user records stay
-          in{" "}
-          <span className="font-semibold text-gray-800">your</span> database.
-        </p>
-      </div>
-      <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
-        <table className="min-w-full text-left text-sm text-gray-700">
-          <caption className="sr-only">
-            High-level comparison of Authorizer with typical hosted identity
-            vendors
-          </caption>
+      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <table className="stack-table w-full sm:min-w-[640px] text-left text-[15px]">
+          <caption className="sr-only">Authorizer compared with typical hosted identity platforms</caption>
           <thead>
-            <tr className="border-b border-gray-200 bg-gray-50">
-              <th scope="col" className="px-4 py-3 font-semibold text-gray-900">
-                Factor
-              </th>
-              <th scope="col" className="px-4 py-3 font-semibold text-blue-700">
-                Authorizer
-              </th>
-              <th scope="col" className="px-4 py-3 font-semibold text-gray-900">
-                Hosted identity platforms
-              </th>
+            <tr className="border-b border-slate-200">
+              <td className="w-1/5 px-6 py-4" />
+              <th scope="col" className="w-2/5 px-6 py-4 font-bold text-blue-700">Authorizer</th>
+              <th scope="col" className="w-2/5 px-6 py-4 font-bold text-slate-900">Hosted platforms</th>
             </tr>
           </thead>
           <tbody>
-            {rows.map((row) => (
-              <tr key={row.factor} className="border-b border-gray-100">
-                <th
-                  scope="row"
-                  className="px-4 py-3 font-medium text-gray-900 align-top w-[22%]"
-                >
-                  {row.factor}
-                </th>
-                <td className="px-4 py-3 align-top text-gray-600 w-[39%]">
-                  {row.authorizer}
-                </td>
-                <td className="px-4 py-3 align-top text-gray-600 w-[39%]">
-                  {row.others}
-                </td>
+            {rows.map((r) => (
+              <tr key={r.factor} className="border-b border-slate-100 align-top last:border-0">
+                <th scope="row" className="px-6 py-4 font-semibold text-slate-900">{r.factor}</th>
+                <td data-label="Authorizer" className="px-6 py-4 text-slate-800">{r.authorizer}</td>
+                <td data-label="Hosted platforms" className="px-6 py-4 text-slate-600">{r.others}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="mt-6 text-center text-sm text-gray-500">
-        A category-level comparison. Check the{" "}
-        <a
-          href="https://docs.authorizer.dev"
-          className="text-blue-600 hover:text-blue-500 underline-offset-2 hover:underline"
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          docs
-        </a>{" "}
-        for feature details against your exact requirements.
-      </p>
-    </section>
+      <h3 className="mt-12 text-lg font-bold text-slate-900">Side-by-side comparisons, with sources</h3>
+      <ul className="mt-4 grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:grid-cols-5">
+        {alternatives.map((a) => (
+          <li key={a.slug}>
+            <Link
+              href={`/alternatives/${a.slug}`}
+              className="block border-t border-slate-300 py-3 font-semibold text-slate-900 hover:text-blue-600"
+            >
+              <span className="sr-only">Authorizer </span>vs {a.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }

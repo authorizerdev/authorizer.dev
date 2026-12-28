@@ -1,60 +1,17 @@
 import Head from "next/head";
-import { Roboto } from 'next/font/google';
+import { Schibsted_Grotesk, JetBrains_Mono, Major_Mono_Display } from "next/font/google";
 import Nav from "./Nav";
 import Footer from "./Footer";
-import SeoJsonLd from "./SeoJsonLd";
-import {
-  SITE_NAME,
-  SITE_URL,
-  META_DESCRIPTION,
-  OG_IMAGE_URL,
-  OG_IMAGE_WIDTH,
-  OG_IMAGE_HEIGHT,
-  OG_IMAGE_TYPE,
-  TWITTER_CARD_IMAGE_URL,
-} from "../constants/site";
+import { HOME_TITLE, META_DESCRIPTION, SITE_NAME, SITE_URL } from "../constants/site";
 
-const roboto = Roboto({
-  weight: ["400", "500", "700", "900"],
-  subsets: ['latin'],
-  variable: '--font-roboto',
-  display: 'swap',
+const sans = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+const wordmark = Major_Mono_Display({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-wordmark",
+  display: "swap",
 });
-
-const PAGE_TITLE = `${SITE_NAME} | Self-hosted auth, fine-grained authorization & permission-aware AI`;
-
-const KEYWORDS = [
-  "open source authentication",
-  "self-hosted auth",
-  "OAuth2 server",
-  "OpenID Connect",
-  "identity server",
-  "JWT",
-  "social login",
-  "magic link authentication",
-  "RBAC",
-  "MFA",
-  "fine-grained authorization",
-  "FGA",
-  "OpenFGA",
-  "ReBAC",
-  "Zanzibar authorization",
-  "permission-aware RAG",
-  "AI authorization",
-  "MCP server",
-  "Model Context Protocol",
-  "GraphQL API",
-  "gRPC auth",
-  "Go SDK",
-  "Python SDK",
-  "JavaScript SDK",
-  "data sovereignty",
-  "own your user data",
-  "authorizer",
-  "docker auth",
-  "kubernetes authentication",
-  "postgres authentication",
-].join(", ");
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -62,120 +19,83 @@ interface LayoutProps {
   title?: string;
   /** Meta description (~155 chars); defaults to the homepage description. */
   description?: string;
-  /** Path of this page ("/ai-agents"); drives canonical, og:url and hreflang. */
+  /** Path of this page ("/ai-agents"); drives canonical, og:url and og:image. */
   path?: string;
-  /** Extra JSON-LD for this page (e.g. BreadcrumbList, FAQPage). */
+  /** JSON-LD nodes for this page. */
   jsonLd?: Record<string, unknown>[];
+  /** Error pages: keep out of the index and drop the canonical. */
+  noindex?: boolean;
 }
 
 export default function Layout({
   children,
-  title = PAGE_TITLE,
+  title = HOME_TITLE,
   description = META_DESCRIPTION,
   path = "/",
   jsonLd,
+  noindex = false,
 }: LayoutProps) {
-  const canonicalUrl = `${SITE_URL}${path === "/" ? "/" : path}`;
-  const isHome = path === "/";
+  const canonicalUrl = `${SITE_URL}${path}`;
+  const ogImage = `${SITE_URL}/api/og?path=${encodeURIComponent(path)}`;
 
   return (
     <>
       <Head>
         <title>{title}</title>
         <meta name="description" content={description} />
-        <link rel="canonical" href={canonicalUrl} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="robots" content="index, follow, max-image-preview:large" />
-        <meta name="theme-color" content="#2563eb" />
-        <meta name="keywords" content={KEYWORDS} />
-        <meta name="author" content={SITE_NAME} />
-        <link rel="alternate" hrefLang="en" href={canonicalUrl} />
-        <link rel="alternate" hrefLang="x-default" href={canonicalUrl} />
+        <meta name="theme-color" content="#ffffff" />
+        {noindex ? (
+          <meta name="robots" content="noindex" />
+        ) : (
+          <>
+            <meta
+              name="robots"
+              content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+            />
+            <link rel="canonical" href={canonicalUrl} />
+          </>
+        )}
 
         <meta property="og:site_name" content={SITE_NAME} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonicalUrl} />
-        <meta property="og:image" content={OG_IMAGE_URL} />
-        <meta property="og:image:secure_url" content={OG_IMAGE_URL} />
-        <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
-        <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
-        <meta property="og:image:type" content={OG_IMAGE_TYPE} />
-        <meta
-          property="og:image:alt"
-          content={`${SITE_NAME} — open-source authentication and authorization`}
-        />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:alt" content={title} />
         <meta property="og:locale" content="en_US" />
-
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={title} />
-        <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={TWITTER_CARD_IMAGE_URL} />
-        <meta
-          name="twitter:image:alt"
-          content={`${SITE_NAME} — open-source authentication and authorization`}
-        />
 
-        <link
-          rel="apple-touch-icon"
-          sizes="180x180"
-          href="/images/favicon_io/apple-touch-icon.png"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="32x32"
-          href="/images/favicon_io/favicon-32x32.png"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="16x16"
-          href="/images/favicon_io/favicon-16x16.png"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="192x192"
-          href="/images/favicon_io/android-chrome-192x192.png"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="512x512"
-          href="/images/favicon_io/android-chrome-512x512.png"
-        />
+        <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon_io/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon_io/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon_io/favicon-16x16.png" />
+        <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon_io/android-chrome-192x192.png" />
         {jsonLd && (
           <script
             type="application/ld+json"
             // eslint-disable-next-line react/no-danger
             dangerouslySetInnerHTML={{
-              __html: JSON.stringify({ "@context": "https://schema.org", "@graph": jsonLd }),
+              __html: JSON.stringify({ "@context": "https://schema.org", "@graph": jsonLd }).replace(
+                /</g,
+                "\\u003c"
+              ),
             }}
           />
         )}
       </Head>
-      {/* Organization / WebSite / SoftwareApplication / FAQPage describe the
-          homepage; other pages carry their own JSON-LD via `jsonLd`. */}
-      {isHome && <SeoJsonLd />}
-      <iframe
-        src="https://ghbtns.com/github-btn.html?user=authorizerdev&repo=authorizer&type=star&count=true&size=large"
-        frameBorder="0"
-        scrolling="0"
-        width="170"
-        height="30"
-        title="Star Authorizer on GitHub"
-        style={{
-          position: "fixed",
-          bottom: "25px",
-          right: "0",
-          zIndex: 100,
-        }}
-      />
-      <div className={`min-h-screen ${roboto.variable}`}>
+      <div className={`${sans.variable} ${mono.variable} ${wordmark.variable} min-h-screen font-sans text-slate-900`}>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold"
+        >
+          Skip to content
+        </a>
         <Nav />
-        <main className="pt-10">{children}</main>
+        <main id="main">{children}</main>
         <Footer />
       </div>
     </>
