@@ -56,8 +56,8 @@ export default function AccessMap() {
               type="button"
               aria-pressed={i === selected}
               onClick={() => setSelected(i)}
-              className={`absolute ${f.at} -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-semibold transition-colors before:absolute before:-inset-2 sm:px-4 sm:py-2.5 sm:text-base ${
-                i === selected ? "bg-slate-900 text-white" : "bg-white text-slate-900 hover:bg-slate-100"
+              className={`absolute ${f.at} -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-semibold transition-colors before:absolute before:-inset-2 focus-visible:outline-slate-900 focus-visible:outline-offset-4 focus-visible:ring-4 focus-visible:ring-white sm:px-4 sm:py-2.5 sm:text-base ${
+                i === selected ? "bg-slate-900 text-white ring-2 ring-white" : "bg-white text-slate-900 hover:bg-slate-100"
               }`}
             >
               {f.name}
@@ -68,7 +68,7 @@ export default function AccessMap() {
       <div aria-live="polite" className="mt-6 min-h-[92px] border-t-2 border-slate-900 pt-4">
         <p className="text-slate-600">Can Maya&apos;s agent open {file.name}?</p>
         <p className="mt-1 text-xl font-semibold leading-snug sm:text-2xl">
-          <span className={file.ok ? "bg-shared px-1.5" : undefined}>{file.ok ? "Yes." : "No."}</span>{" "}
+          <span className={file.ok ? "bg-agent px-1.5" : undefined}>{file.ok ? "Yes." : "No."}</span>{" "}
           <span className="font-normal">{file.why}</span>
         </p>
       </div>

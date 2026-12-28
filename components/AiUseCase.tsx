@@ -38,7 +38,7 @@ const answers = [
 export default function AiUseCase() {
   return (
     <>
-      <section id="ai" aria-labelledby="ai-heading" className="scroll-mt-16 bg-agent py-20 text-slate-900 sm:py-28">
+      <section id="ai" aria-labelledby="ai-heading" className="scroll-mt-16 bg-band py-20 text-slate-900 sm:py-28">
         <div className={CONTAINER}>
           <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-16">
             <H2 id="ai-heading">Permissions your AI can&apos;t talk its way around</H2>
@@ -75,7 +75,7 @@ export default function AiUseCase() {
                   <div key={r.object}>
                     <dt className="font-mono text-[13px] text-slate-600">{r.object}</dt>
                     <dd className="mt-1 text-2xl font-semibold">
-                      <span className={r.ok ? "bg-shared px-1.5" : undefined}>{r.ok ? "Allowed" : "Denied"}</span>
+                      <span className={r.ok ? "bg-agent px-1.5" : undefined}>{r.ok ? "Allowed" : "Denied"}</span>
                     </dd>
                   </div>
                 ))}

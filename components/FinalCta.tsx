@@ -10,7 +10,7 @@ const hosts = [
 /** Closing call to action, shared by every page. */
 export default function FinalCta() {
   return (
-    <section aria-labelledby="start-heading" className="bg-agent text-slate-900">
+    <section aria-labelledby="start-heading" className="bg-band text-slate-900">
       <div className={`${CONTAINER} flex flex-col gap-8 py-20 lg:flex-row lg:items-center lg:justify-between`}>
         <div className="max-w-xl">
           <h2 id="start-heading" className="text-[34px] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-[54px]">

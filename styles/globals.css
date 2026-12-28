@@ -7,7 +7,7 @@ html {
 }
 
 :focus-visible {
-	outline: 2px solid #1f4dff;
+	outline: 2px solid #1240ff;
 	outline-offset: 2px;
 }
 
@@ -67,10 +67,10 @@ html {
 		display: block;
 		font-size: 13px;
 		font-weight: 600;
-		color: #1f4dff;
+		color: #1240ff;
 	}
 	.stack-table td:last-child::before {
-		color: #484b52;
+		color: #454b63;
 	}
 }
 

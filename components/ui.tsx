@@ -74,7 +74,7 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
       aria-label={label}
       className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-900"
     >
-      {copied ? <FaCheck className="text-emerald-600" /> : <FaRegCopy />}
+      {copied ? <FaCheck className="text-blue-600" /> : <FaRegCopy />}
       <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
     </button>
   );
@@ -167,7 +167,7 @@ function highlight(code: string): ReactNode[] {
     // "http://..." outside quotes is a URL, not a comment.
     if (m[2]?.startsWith("//") && code[m.index - 1] === ":") continue;
     out.push(code.slice(last, m.index));
-    const color = m[1] ? "text-emerald-700" : m[2] ? "text-slate-500" : "text-blue-700";
+    const color = m[1] ? "text-sky-800" : m[2] ? "text-slate-500" : "text-blue-700";
     out.push(
       <span key={m.index} className={color}>
         {m[0]}
