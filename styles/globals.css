@@ -7,7 +7,7 @@ html {
 }
 
 :focus-visible {
-	outline: 2px solid #3b82f6;
+	outline: 2px solid #1f4dff;
 	outline-offset: 2px;
 }
 
@@ -39,6 +39,39 @@ html {
 .authorizer-demo .styled-wrapper {
 	min-width: 0;
 	width: 100%;
+}
+
+/* Comparison tables: one block per factor on phones, so nothing scrolls sideways. */
+@media (max-width: 639px) {
+	.stack-table thead {
+		display: none;
+	}
+	.stack-table tr,
+	.stack-table th,
+	.stack-table td {
+		display: block;
+		width: auto;
+	}
+	.stack-table tr {
+		padding: 16px 20px;
+	}
+	.stack-table th,
+	.stack-table td {
+		padding: 0;
+	}
+	.stack-table td {
+		margin-top: 8px;
+	}
+	.stack-table td::before {
+		content: attr(data-label);
+		display: block;
+		font-size: 13px;
+		font-weight: 600;
+		color: #1f4dff;
+	}
+	.stack-table td:last-child::before {
+		color: #484b52;
+	}
 }
 
 /* Hide scrollbar on tab strips while keeping scroll functionality */

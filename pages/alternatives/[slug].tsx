@@ -75,7 +75,7 @@ export default function AlternativePage({ alt }: { alt: Alternative }) {
 
       <article className={`${CONTAINER} space-y-16 py-16`}>
         <section aria-labelledby="fit-heading">
-          <h2 id="fit-heading" className="text-2xl font-bold tracking-tight">
+          <h2 id="fit-heading" className="text-2xl font-semibold tracking-[-0.02em]">
             Which one should you choose?
           </h2>
           <div className="mt-6 grid gap-6 md:grid-cols-2">
@@ -91,11 +91,11 @@ export default function AlternativePage({ alt }: { alt: Alternative }) {
         </section>
 
         <section aria-labelledby="table-heading">
-          <h2 id="table-heading" className="text-2xl font-bold tracking-tight">
+          <h2 id="table-heading" className="text-2xl font-semibold tracking-[-0.02em]">
             Authorizer and {alt.name}, factor by factor
           </h2>
           <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200">
-            <table className="w-full min-w-[680px] text-left text-[15px]">
+            <table className="stack-table w-full sm:min-w-[680px] text-left text-[15px]">
               <caption className="sr-only">Authorizer compared with {alt.name}</caption>
               <thead>
                 <tr className="border-b border-slate-200">
@@ -108,8 +108,8 @@ export default function AlternativePage({ alt }: { alt: Alternative }) {
                 {alt.rows.map((r) => (
                   <tr key={r.factor} className="border-b border-slate-100 align-top last:border-0">
                     <th scope="row" className="px-6 py-4 font-semibold">{r.factor}</th>
-                    <td className="px-6 py-4 text-slate-800">{r.authorizer}</td>
-                    <td className="px-6 py-4 text-slate-700">
+                    <td data-label="Authorizer" className="px-6 py-4 text-slate-800">{r.authorizer}</td>
+                    <td data-label={alt.name} className="px-6 py-4 text-slate-700">
                       {r.them}{" "}
                       {[r.source, ...((r as { more?: string[] }).more ?? [])].map((href, i, all) => (
                         <a
@@ -137,14 +137,14 @@ export default function AlternativePage({ alt }: { alt: Alternative }) {
         </section>
 
         <section aria-labelledby="faq-heading">
-          <h2 id="faq-heading" className="mb-6 text-2xl font-bold tracking-tight">
+          <h2 id="faq-heading" className="mb-6 text-2xl font-semibold tracking-[-0.02em]">
             Common questions
           </h2>
           <FaqList items={faq} />
         </section>
 
         <nav aria-label="Other comparisons">
-          <h2 className="text-2xl font-bold tracking-tight">Other comparisons</h2>
+          <h2 className="text-2xl font-semibold tracking-[-0.02em]">Other comparisons</h2>
           <ul className="mt-6 flex flex-wrap gap-2.5">
             {others.map((a) => (
               <li key={a.slug}>

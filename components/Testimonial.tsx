@@ -48,16 +48,16 @@ export default function Testimonials() {
 				</>
 			}
 		>
-			<div className="gap-6 md:columns-2">
+			<div className="gap-10 md:columns-2">
 				{testimonials.map((t) => (
-					<figure key={t.user} className="mb-6 break-inside-avoid rounded-xl border border-slate-200 p-7">
-						<blockquote className="leading-relaxed text-slate-700">{t.description}</blockquote>
+					<figure key={t.user} className="mb-10 break-inside-avoid border-t-2 border-slate-900 pt-4">
+						<blockquote className="text-lg leading-relaxed text-slate-800">{t.description}</blockquote>
 						<figcaption className="mt-5 text-sm">
 							<a
 								href={t.link}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="font-semibold text-slate-900 hover:text-blue-600"
+								className="inline-block py-1 font-semibold text-slate-900 hover:text-blue-600"
 							>
 								{t.user}
 							</a>

@@ -26,7 +26,7 @@ export default function DeployButton() {
           <FaChevronDown className="text-[11px]" aria-hidden />
         </Popover.Button>
       </div>
-      <Popover.Panel className="absolute right-0 top-full z-20 mt-2 w-full min-w-[260px] rounded-xl border border-slate-200 bg-white p-2 shadow-panel">
+      <Popover.Panel className="absolute right-0 top-full z-20 mt-2 w-full min-w-[260px] rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
         <ul>
           {others.map(({ label, note, href, Icon }) => (
             <li key={label}>

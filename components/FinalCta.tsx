@@ -10,13 +10,13 @@ const hosts = [
 /** Closing call to action, shared by every page. */
 export default function FinalCta() {
   return (
-    <section aria-labelledby="start-heading" className="border-t border-slate-200 bg-tint text-slate-900">
-      <div className={`${CONTAINER} flex flex-col gap-8 py-16 lg:flex-row lg:items-center lg:justify-between`}>
+    <section aria-labelledby="start-heading" className="bg-agent text-slate-900">
+      <div className={`${CONTAINER} flex flex-col gap-8 py-20 lg:flex-row lg:items-center lg:justify-between`}>
         <div className="max-w-xl">
-          <h2 id="start-heading" className="text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 id="start-heading" className="text-[34px] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-[54px]">
             Own your identity layer
           </h2>
-          <p className="mt-3 text-lg text-slate-600">
+          <p className="mt-3 text-lg text-slate-800">
             Start locally with one Docker command, or deploy to{" "}
             {hosts.map((h, i) => (
               <span key={h.label}>

@@ -87,7 +87,7 @@ export default function LandingPage({ content: c }: { content: LandingContent })
           </section>
         ))}
         <section className="py-14" aria-labelledby="faq-heading">
-          <h2 id="faq-heading" className="mb-6 text-2xl font-bold tracking-tight">
+          <h2 id="faq-heading" className="mb-6 text-2xl font-semibold tracking-[-0.02em]">
             Frequently asked questions
           </h2>
           <FaqList items={c.faq} />
@@ -96,7 +96,7 @@ export default function LandingPage({ content: c }: { content: LandingContent })
 
       <nav aria-label="Related solutions" className="bg-slate-50 py-14">
         <div className={CONTAINER}>
-          <h2 className="text-2xl font-bold tracking-tight">More of what Authorizer does</h2>
+          <h2 className="text-2xl font-semibold tracking-[-0.02em]">More of what Authorizer does</h2>
           <ul className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => (
               <li key={r.href}>

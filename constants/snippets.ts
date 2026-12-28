@@ -38,6 +38,9 @@ curl $AUTHORIZER_URL/v1/check_permissions \\
     {"relation": "can_view", "object": "document:payroll"}
   ]}'`;
 
+export const AGENT_PROMPT =
+  "Add login to my app with Authorizer. Start from https://docs.authorizer.dev/llms.txt";
+
 /** From github.com/authorizerdev/skills. */
 export const AGENT_QUICKSTART = `# In Claude Code
 /plugin marketplace add authorizerdev/skills

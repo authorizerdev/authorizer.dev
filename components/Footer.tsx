@@ -40,8 +40,8 @@ const columns: { title: string; links: { href: string; label: string }[] }[] = [
 export default function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-slate-50">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr]">
-        <div className="sm:col-span-2 lg:col-span-1">
+      <div className="mx-auto grid max-w-[1240px] grid-cols-2 gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr]">
+        <div className="col-span-2 lg:col-span-1">
           <Link href="/" className="flex items-center gap-2.5 text-slate-900">
             <Logo />
             <span className="font-wordmark text-lg font-semibold">Authorizer</span>
@@ -53,10 +53,10 @@ export default function Footer() {
         {columns.map((c) => (
           <nav key={c.title} aria-label={c.title}>
             <h2 className="text-sm font-semibold text-slate-900">{c.title}</h2>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-4 space-y-1.5">
               {c.links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-sm text-slate-600 transition-colors hover:text-slate-900">
+                  <Link href={l.href} className="inline-block py-1 text-sm text-slate-600 transition-colors hover:text-slate-900">
                     {l.label}
                   </Link>
                 </li>
@@ -65,7 +65,7 @@ export default function Footer() {
           </nav>
         ))}
       </div>
-      <p className="mx-auto max-w-6xl border-t border-slate-200 px-5 py-6 text-sm text-slate-600 sm:px-8">
+      <p className="mx-auto max-w-[1240px] border-t border-slate-200 px-5 py-6 text-sm text-slate-600 sm:px-8">
         © {new Date().getFullYear()} authorizer.dev
       </p>
     </footer>

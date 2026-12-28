@@ -26,22 +26,28 @@ export default function handler(req: Request) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#f0f6ff",
-          color: "#0f172a",
+          position: "relative",
+          background: "#ffffff",
+          color: "#0d0e11",
           padding: 72,
         }}
       >
+        <svg width="540" height="360" viewBox="0 0 600 400" style={{ position: "absolute", right: -130, bottom: 0 }}>
+          <path d="M200 0 L400 400 H0 Z" fill="#1f4dff" />
+          <path d="M400 0 L600 400 H200 Z" fill="#c2d3ff" />
+          <path d="M300 200 L400 400 H200 Z" fill="#3fdcb4" />
+        </svg>
         <div style={{ display: "flex", alignItems: "center", gap: 22, fontSize: 40 }}>
           <svg width="68" height="68" viewBox="0 0 68 68">
-            <circle cx="34" cy="34" r="34" fill="#2563eb" />
+            <circle cx="34" cy="34" r="34" fill="#1f4dff" />
             <path d="M34 19 L47 46 L21 46 Z" fill="none" stroke="#fff" strokeWidth="3" />
           </svg>
           Authorizer
         </div>
-        <div style={{ display: "flex", fontSize: 76, lineHeight: 1.12, letterSpacing: -2, maxWidth: 1020 }}>
+        <div style={{ display: "flex", fontSize: 76, lineHeight: 1.12, letterSpacing: -2, maxWidth: 760 }}>
           {headline}
         </div>
-        <div style={{ display: "flex", fontSize: 30, color: "#475569" }}>
+        <div style={{ display: "flex", fontSize: 30, color: "#484b52" }}>
           Self-hosted. Apache-2.0. authorizer.dev
         </div>
       </div>

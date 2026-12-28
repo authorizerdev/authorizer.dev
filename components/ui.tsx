@@ -4,7 +4,7 @@ import { FaCheck, FaRegCopy } from "react-icons/fa";
 
 /** Shared page primitives, so every section keeps the same rhythm and edges. */
 
-export const CONTAINER = "mx-auto w-full max-w-6xl px-5 sm:px-8";
+export const CONTAINER = "mx-auto w-full max-w-[1240px] px-5 sm:px-8";
 
 export const BUTTON = {
   primary:
@@ -12,6 +12,17 @@ export const BUTTON = {
   secondary:
     "inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-[15px] font-semibold text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50",
 };
+
+export function H2({ id, children }: { id?: string; children: ReactNode }) {
+  return (
+    <h2
+      id={id}
+      className="text-balance text-[34px] font-semibold leading-[1.05] tracking-[-0.03em] text-slate-900 sm:text-[54px]"
+    >
+      {children}
+    </h2>
+  );
+}
 
 export function Section({
   id,
@@ -23,25 +34,18 @@ export function Section({
   id: string;
   title: ReactNode;
   lead?: ReactNode;
-  tone?: "light" | "muted" | "tint";
+  tone?: "light" | "muted";
   children: ReactNode;
 }) {
-  const bg = { light: "bg-white", muted: "bg-slate-50", tint: "bg-tint" }[tone];
+  const bg = { light: "bg-white", muted: "bg-slate-50" }[tone];
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className={`${bg} scroll-mt-16 py-20 sm:py-24`}>
+    <section id={id} aria-labelledby={`${id}-heading`} className={`${bg} scroll-mt-16 py-20 sm:py-28`}>
       <div className={CONTAINER}>
-        <div className="max-w-3xl">
-          <h2
-            id={`${id}-heading`}
-            className="text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-[40px] sm:leading-[1.12]"
-          >
-            {title}
-          </h2>
-          {lead && (
-            <p className="mt-5 text-lg leading-relaxed text-slate-600">{lead}</p>
-          )}
+        <div className={lead ? "grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-16" : ""}>
+          <H2 id={`${id}-heading`}>{title}</H2>
+          {lead && <p className="text-lg leading-relaxed text-slate-600">{lead}</p>}
         </div>
-        <div className="mt-12">{children}</div>
+        <div className="mt-14">{children}</div>
       </div>
     </section>
   );
@@ -107,7 +111,7 @@ export function Tabs({
   }
 
   return (
-    <div className={`min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-panel ${className}`}>
+    <div className={`min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white ${className}`}>
       <div
         role="tablist"
         aria-label={name}

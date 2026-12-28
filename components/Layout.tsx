@@ -1,10 +1,10 @@
 import Head from "next/head";
-import { Hanken_Grotesk, JetBrains_Mono, Major_Mono_Display } from "next/font/google";
+import { Schibsted_Grotesk, JetBrains_Mono, Major_Mono_Display } from "next/font/google";
 import Nav from "./Nav";
 import Footer from "./Footer";
 import { HOME_TITLE, META_DESCRIPTION, SITE_NAME, SITE_URL } from "../constants/site";
 
-const sans = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const sans = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 const wordmark = Major_Mono_Display({
   weight: "400",

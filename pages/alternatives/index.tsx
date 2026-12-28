@@ -44,7 +44,7 @@ export default function Alternatives() {
       <div className={`${CONTAINER} space-y-14 py-16`}>
         {groups.map((g) => (
           <section key={g.kind}>
-            <h2 className="text-2xl font-bold tracking-tight">{g.title}</h2>
+            <h2 className="text-2xl font-semibold tracking-[-0.02em]">{g.title}</h2>
             <ul className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
               {alternatives
                 .filter((a) => a.kind === g.kind)

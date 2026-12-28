@@ -13,7 +13,7 @@ const databases: { label: keyof typeof DATABASE_SITES; img?: string }[] = [
   { label: "SQL Server", img: "/images/db/sqlServer.svg" },
   { label: "AWS DynamoDB", img: "/images/db/aws_dynamodb.png" },
   { label: "CockroachDB", img: "/images/db/cockroachdb.png" },
-  { label: "PlanetScale", img: "/images/db/planetscale.svg" },
+  { label: "PlanetScale" },
   { label: "YugaByte", img: "/images/db/yugabyteLogo.png" },
   { label: "libSQL (Turso)" },
   { label: "Cassandra", img: "/images/db/cassandra.svg" },

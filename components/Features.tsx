@@ -147,20 +147,20 @@ export default function Features() {
       title="Everything after the login form is included"
       lead="SSO, provisioning and fine-grained permissions are part of the open-source server. There is no enterprise edition to upgrade to."
     >
-      <div className="divide-y divide-slate-200 border-t border-slate-200">
-        {groups.map((g) => (
-          <div key={g.title} className="grid gap-8 py-12 lg:grid-cols-[1fr_2.4fr]">
-            <div>
-              <h3 className="text-xl font-bold text-slate-900">{g.title}</h3>
-              <p className="mt-2 leading-relaxed text-slate-600">{g.text}</p>
-              <Link
-                href={g.more.href}
-                className="mt-4 inline-block font-semibold text-blue-600 underline-offset-4 hover:underline"
+      <div className="divide-y-2 divide-slate-900 border-y-2 border-slate-900">
+        {groups.map((g, i) => (
+          <details key={g.title} open={i === 0} className="group">
+            <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-6 lg:grid-cols-[1fr_1.4fr_auto] [&::-webkit-details-marker]:hidden">
+              <h3 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 sm:text-[32px]">{g.title}</h3>
+              <span
+                aria-hidden
+                className="text-3xl font-normal leading-none text-slate-900 transition-transform group-open:rotate-45 lg:order-last"
               >
-                {g.more.label}
-              </Link>
-            </div>
-            <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+                +
+              </span>
+              <p className="col-span-2 leading-relaxed text-slate-600 lg:col-span-1">{g.text}</p>
+            </summary>
+            <dl className="grid gap-x-8 gap-y-8 pb-8 pt-2 sm:grid-cols-2 lg:grid-cols-4">
               {g.features.map((f) => (
                 <div key={f.name}>
                   <dt className="font-semibold text-slate-900">{f.name}</dt>
@@ -172,7 +172,7 @@ export default function Features() {
                           <ExtLink
                             key={r.href}
                             href={r.href}
-                            className="text-slate-500 underline decoration-slate-300 underline-offset-4 hover:text-blue-600"
+                            className="py-1 text-slate-600 underline decoration-slate-300 underline-offset-4 hover:text-blue-600"
                           >
                             {r.label}
                           </ExtLink>
@@ -183,7 +183,10 @@ export default function Features() {
                 </div>
               ))}
             </dl>
-          </div>
+            <Link href={g.more.href} className="mb-8 inline-block py-1 font-semibold text-blue-600 underline-offset-4 hover:underline">
+              More on {g.more.label}
+            </Link>
+          </details>
         ))}
       </div>
     </Section>

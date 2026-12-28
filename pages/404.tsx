@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <Layout title="Page not found | Authorizer" noindex>
       <div className={`${CONTAINER} py-32`}>
-        <h1 className="text-4xl font-bold tracking-tight">We can&apos;t find that page</h1>
+        <h1 className="text-4xl font-semibold tracking-[-0.02em]">We can&apos;t find that page</h1>
         <p className="mt-4 max-w-xl text-lg text-slate-600">
           The link may be old. The docs have a search box, or you can start again from the homepage.
         </p>

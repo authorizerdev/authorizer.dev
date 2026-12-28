@@ -1,6 +1,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { REFS, SDK_REPOS } from "../constants/links";
+import { AUTHORIZER_CONFIG } from "../constants/authorizer";
 import { INTEGRATIONS } from "../constants/snippets";
 import { Code, CopyButton, Section, Tabs } from "./ui";
 
@@ -28,6 +29,17 @@ export default function Integrate() {
   const demoRef = useRef<HTMLDivElement>(null);
   const returning = useRef(false);
   const [showDemo, setShowDemo] = useState(false);
+  const [demoFailed, setDemoFailed] = useState(false);
+
+  // The widget renders nothing when it can't reach the server, so look for its controls.
+  useEffect(() => {
+    if (!showDemo) return;
+    const timer = setTimeout(
+      () => setDemoFailed(!demoRef.current?.querySelector("[data-demo] :is(input, button)")),
+      6000
+    );
+    return () => clearTimeout(timer);
+  }, [showDemo]);
 
   useEffect(() => {
     const el = demoRef.current;
@@ -88,7 +100,7 @@ export default function Integrate() {
                   )}
                   <CopyButton text={s.code} label={`Copy the ${s.label} code`} />
                 </div>
-                <Code className="min-h-[420px]">{s.code}</Code>
+                <Code className="min-h-[340px]">{s.code}</Code>
                 <div className="flex justify-between gap-4 border-t border-slate-200 px-5 py-3.5 text-sm">
                   <span className={s.install ? "font-mono text-slate-500" : "text-slate-500"}>{s.file}</span>
                   <a href={s.href} className="font-semibold text-blue-700 hover:text-blue-800">
@@ -110,8 +122,21 @@ export default function Integrate() {
             <strong className="font-semibold text-slate-900">Live demo.</strong> This is the React
             component, connected to a real server.
           </p>
-          <div className="flex min-h-[420px] flex-1 items-center justify-center p-6">
-            {showDemo ? <DemoWidget onReady={onReady} /> : null}
+          <div className="flex min-h-[420px] flex-1 flex-col items-center justify-center gap-4 p-6">
+            {demoFailed && (
+              <p className="max-w-xs text-center text-sm leading-relaxed text-slate-600">
+                The demo server isn&apos;t answering here.{" "}
+                <a href={`${AUTHORIZER_CONFIG.authorizerURL}/app`} className={link}>
+                  Open its login page
+                </a>{" "}
+                or run your own with the Docker command.
+              </p>
+            )}
+            {showDemo && !demoFailed ? (
+              <div data-demo className="flex w-full justify-center">
+                <DemoWidget onReady={onReady} />
+              </div>
+            ) : null}
           </div>
         </div>
       </div>

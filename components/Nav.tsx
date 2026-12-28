@@ -20,7 +20,7 @@ export default function Nav() {
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
       <nav
         aria-label="Main"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8"
+        className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-8"
       >
         <div className="flex items-center gap-9">
           <Link href="/" className="flex items-center gap-2.5 text-slate-900">
@@ -40,7 +40,7 @@ export default function Nav() {
                 leaveFrom="opacity-100"
                 leaveTo="opacity-0"
               >
-                <Popover.Panel className="absolute -left-4 top-9 w-[620px] rounded-xl border border-slate-200 bg-white p-3 shadow-2xl">
+                <Popover.Panel className="absolute -left-4 top-9 w-[620px] rounded-xl border border-slate-200 bg-white p-3 shadow-lg">
                   {({ close }) => (
                     <ul className="grid grid-cols-2 gap-1">
                       {SOLUTIONS.map((s) => (
@@ -87,7 +87,7 @@ export default function Nav() {
               <span className="sr-only">Open menu</span>
               <HiMenu />
             </Menu.Button>
-            <Menu.Items className="absolute right-0 top-12 max-h-[75vh] w-72 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-2xl focus:outline-none">
+            <Menu.Items className="absolute right-0 top-12 max-h-[75vh] w-72 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-lg focus:outline-none">
               {[...SOLUTIONS, ...LINKS, { label: "Get started", href: REFS.quickstart }].map((l) => (
                 <Menu.Item key={l.href}>
                   {({ active }) => (

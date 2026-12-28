@@ -53,7 +53,7 @@ export default function CompareAlternatives() {
       lead="A hosted platform runs auth for you and keeps your users on its side. With Authorizer you run one more service, and in return user data stays in your own database."
     >
       <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
-        <table className="w-full min-w-[640px] text-left text-[15px]">
+        <table className="stack-table w-full sm:min-w-[640px] text-left text-[15px]">
           <caption className="sr-only">Authorizer compared with typical hosted identity platforms</caption>
           <thead>
             <tr className="border-b border-slate-200">
@@ -66,22 +66,22 @@ export default function CompareAlternatives() {
             {rows.map((r) => (
               <tr key={r.factor} className="border-b border-slate-100 align-top last:border-0">
                 <th scope="row" className="px-6 py-4 font-semibold text-slate-900">{r.factor}</th>
-                <td className="px-6 py-4 text-slate-800">{r.authorizer}</td>
-                <td className="px-6 py-4 text-slate-600">{r.others}</td>
+                <td data-label="Authorizer" className="px-6 py-4 text-slate-800">{r.authorizer}</td>
+                <td data-label="Hosted platforms" className="px-6 py-4 text-slate-600">{r.others}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       <h3 className="mt-12 text-lg font-bold text-slate-900">Side-by-side comparisons, with sources</h3>
-      <ul className="mt-4 flex flex-wrap gap-2.5">
+      <ul className="mt-4 grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:grid-cols-5">
         {alternatives.map((a) => (
           <li key={a.slug}>
             <Link
               href={`/alternatives/${a.slug}`}
-              className="block rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15px] font-medium text-slate-800 transition-colors hover:border-blue-600 hover:text-blue-600"
+              className="block border-t border-slate-300 py-3 font-semibold text-slate-900 hover:text-blue-600"
             >
-              Authorizer vs {a.name}
+              <span className="sr-only">Authorizer </span>vs {a.name}
             </Link>
           </li>
         ))}
