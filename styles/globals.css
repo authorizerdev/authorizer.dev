@@ -62,6 +62,9 @@ html {
 		animation-duration: 350ms;
 		animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 	}
+	.db-flags {
+		animation: pop 250ms ease-out;
+	}
 	[data-trace='waiting'] :is(.trace-line, .trace-pop) {
 		animation-play-state: paused;
 	}
