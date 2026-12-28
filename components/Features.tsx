@@ -1,294 +1,191 @@
-import {
-	FaBuilding,
-	FaCloud,
-	FaCode,
-	FaConnectdevelop,
-	FaDatabase,
-	FaExchangeAlt,
-	FaFingerprint,
-	FaLock,
-	FaMailBulk,
-	FaNetworkWired,
-	FaPlug,
-	FaProjectDiagram,
-	FaRobot,
-	FaServer,
-	FaShieldAlt,
-	FaSitemap,
-	FaSyncAlt,
-	FaUserAstronaut,
-	FaUsers,
-} from 'react-icons/fa';
-import ExtLink from './ExtLink';
-import { REFS } from '../constants/links';
+import Link from "next/link";
+import ExtLink from "./ExtLink";
+import { REFS } from "../constants/links";
+import { Section } from "./ui";
 
 /**
- * `refs` are the primary sources behind each claim — the RFC, the W3C
- * recommendation, or the upstream project. They render as small chips under
- * the card so a reader can verify the standard rather than take our word for it.
+ * `refs` are the primary sources behind each claim (the RFC, the W3C
+ * recommendation or the upstream project), so a reader can check the standard.
  */
-const features: {
-	label: string;
-	icon: JSX.Element;
-	description: string;
-	position: number;
-	refs?: { label: string; href: string }[];
-}[] = [
-	{
-		label: 'SECURE SESSION MANAGEMENT',
-		icon: <FaShieldAlt className="text-blue-500 text-2xl" />,
-		description:
-			'Auth with best services baked in. Secure Session management implemented with HTTP only cookies. Authorization Code flow implemented for mobile based auth.',
-		position: 1,
-		refs: [
-			{ label: 'OAuth 2.0 (RFC 6749)', href: REFS.oauth2 },
-			{ label: 'PKCE (RFC 7636)', href: REFS.pkce },
-			{ label: 'JWT (RFC 7519)', href: REFS.jwt },
-		],
-	},
-	{
-		label: 'AUTH RECIPES',
-		icon: <FaUserAstronaut className="text-blue-500 text-2xl" />,
-		description:
-			'Multiple auth recipes supported out of the box: social login, email and password, magic link, and more.',
-		position: 2,
-	},
-	{
-		label: 'CONNECT TO YOUR DATABASE',
-		icon: <FaDatabase className="text-blue-500 text-2xl" />,
-		description:
-			'It supports 17 databases including major SQL, NoSQL and GraphDBs',
-		position: 3,
-	},
-	{
-		label: 'INTEGRATE OR IMPLEMENT',
-		icon: <FaCode className="text-blue-500 text-2xl" />,
-		description:
-			'Built-in universal login page, plus APIs and SDKs so you can build custom UI in JavaScript, React, or any framework.',
-		position: 4,
-	},
-	{
-		label: 'Role Based Access Control',
-		icon: <FaUsers className="text-blue-500 text-2xl" />,
-		description:
-			'Define the roles and authorize your APIs with role based session tokens',
-		position: 5,
-	},
-	{
-		label: 'FINE-GRAINED AUTHORIZATION (FGA)',
-		icon: <FaProjectDiagram className="text-blue-500 text-2xl" />,
-		description:
-			'Relationship-based access control with an embedded OpenFGA (Google Zanzibar) engine—check_permissions and list_permissions, in-process, no extra service to run.',
-		position: 10,
-		refs: [
-			{ label: 'OpenFGA', href: REFS.openfga },
-			{ label: 'Zanzibar paper', href: REFS.zanzibar },
-		],
-	},
-	{
-		label: 'PERMISSION-AWARE AI & RAG',
-		icon: <FaRobot className="text-blue-500 text-2xl" />,
-		description:
-			'Build AI assistants and RAG pipelines that respect who can see what—pre-filter retrieval with the user’s own token so the model never reads what it shouldn’t.',
-		position: 11,
-	},
-	{
-		label: 'GraphQL, REST & gRPC APIs',
-		icon: <FaNetworkWired className="text-blue-500 text-2xl" />,
-		description:
-			'Full parity across three protocols on standard OAuth2 and OpenID Connect—every operation available over GraphQL, REST, and gRPC. Official SDKs for Go, Python, JavaScript, React, Vue, and Svelte.',
-		position: 12,
-		refs: [
-			{ label: 'GraphQL', href: REFS.graphql },
-			{ label: 'gRPC', href: REFS.grpc },
-			{ label: 'OpenID Connect', href: REFS.oidc },
-		],
-	},
-	{
-		label: 'BUILT-IN MCP SERVER',
-		icon: <FaPlug className="text-blue-500 text-2xl" />,
-		description:
-			'Expose read-only identity and permission tools to Claude Code and any MCP client—so AI agents can check access before they act. Built into the server at /mcp, with every call made under the caller\'s own token.',
-		position: 13,
-		refs: [{ label: 'Model Context Protocol', href: REFS.mcp }],
-	},
-	{
-		label: 'DEPLOY ANYWHERE',
+interface Feature {
+  name: string;
+  text: string;
+  refs?: { label: string; href: string }[];
+}
 
-		icon: <FaCloud className="text-blue-500 text-2xl" />,
-		description:
-			'Deploy authentication and authorization anywhere you need: Railway, Heroku, Render, Docker, Kubernetes, and more.',
-		position: 6,
-		refs: [
-			{ label: 'Docker', href: REFS.docker },
-			{ label: 'Kubernetes', href: REFS.kubernetes },
-			{ label: 'Helm', href: REFS.helm },
-		],
-	},
-	{
-		label: 'CUSTOMIZE EMAILS',
-
-		icon: <FaMailBulk className="text-blue-500 text-2xl" />,
-		description:
-			'Send emails with custom email templates and dynamic variables',
-		position: 7,
-	},
-	{
-		label: 'LISTEN TO EVENTS',
-
-		icon: <FaConnectdevelop className="text-blue-500 text-2xl" />,
-		description:
-			'Configure webhooks for various events on the authorizer service and take perform necessary actions with event data',
-		position: 8,
-	},
-	{
-		label: 'MULTI FACTOR AUTHENTICATION',
-
-		icon: <FaLock className="text-blue-500 text-2xl" />,
-		description:
-			'TOTP authenticator apps, email and SMS one-time codes, and passkeys as a second factor—on by default, optional per user, with brute-force lockout and admin recovery.',
-		position: 9,
-		refs: [
-			{ label: 'TOTP (RFC 6238)', href: REFS.totp },
-			{ label: 'Twilio SMS', href: REFS.twilio },
-		],
-	},
-	{
-		label: 'PASSKEYS & WEBAUTHN',
-		icon: <FaFingerprint className="text-blue-500 text-2xl" />,
-		description:
-			'Phishing-resistant passwordless login with WebAuthn passkeys—Touch ID, Face ID, Windows Hello, and hardware keys. Use them to sign in, or as a second factor.',
-		position: 14,
-		refs: [
-			{ label: 'W3C WebAuthn', href: REFS.webauthn },
-			{ label: 'FIDO passkeys', href: REFS.passkeys },
-		],
-	},
-	{
-		label: 'ENTERPRISE SSO (SAML & OIDC)',
-		icon: <FaBuilding className="text-blue-500 text-2xl" />,
-		description:
-			'Per-organization SAML 2.0 and OIDC single sign-on to Okta, Entra ID, Google Workspace, and any compliant IdP. Authorizer also runs as a SAML 2.0 Identity Provider for your own downstream apps.',
-		position: 15,
-		refs: [
-			{ label: 'SAML 2.0 (OASIS)', href: REFS.saml },
-			{ label: 'OpenID Connect', href: REFS.oidc },
-		],
-	},
-	{
-		label: 'ORGANIZATIONS & MULTI-TENANCY',
-		icon: <FaSitemap className="text-blue-500 text-2xl" />,
-		description:
-			'First-class organizations with memberships, org-scoped admins, verified email domains, and home-realm discovery that routes users to their own identity provider.',
-		position: 16,
-	},
-	{
-		label: 'SCIM 2.0 PROVISIONING',
-		icon: <FaSyncAlt className="text-blue-500 text-2xl" />,
-		description:
-			'Inbound SCIM 2.0 keeps users and groups in sync from your customers’ directories—automatic joiner, mover, and leaver handling, with SCIM groups mapped to roles.',
-		position: 17,
-		refs: [
-			{ label: 'SCIM protocol (RFC 7644)', href: REFS.scimProtocol },
-			{ label: 'SCIM schema (RFC 7643)', href: REFS.scimSchema },
-		],
-	},
-	{
-		label: 'MACHINE-TO-MACHINE AUTH',
-		icon: <FaServer className="text-blue-500 text-2xl" />,
-		description:
-			'Service accounts with the client_credentials grant, plus workload identity that needs no shared secret—private-key JWT (RFC 7523), SPIFFE JWT-SVIDs, and Kubernetes TokenReview.',
-		position: 18,
-		refs: [
-			{ label: 'client_credentials (RFC 6749 §4.4)', href: REFS.clientCredentials },
-			{ label: 'JWT client assertion (RFC 7523)', href: REFS.jwtBearer },
-			{ label: 'SPIFFE', href: REFS.spiffe },
-			{ label: 'K8s TokenReview', href: REFS.kubernetesTokenReview },
-		],
-	},
-	{
-		label: 'DELEGATION FOR AI AGENTS',
-		icon: <FaExchangeAlt className="text-blue-500 text-2xl" />,
-		description:
-			'RFC 8693 token exchange lets an agent act on a user’s behalf with a verifiable actor chain—delegation only, never silent impersonation. Give each agent its own permissions: it gets what it AND the user are allowed, never the user’s full reach.',
-		position: 19,
-		refs: [
-			{ label: 'Token exchange (RFC 8693)', href: REFS.tokenExchange },
-			{ label: 'OpenFGA', href: REFS.openfga },
-		],
-	},
-];
-
-const pillars = [
-	'Authentication',
-	'Authorization',
-	'Security',
-	'Integrations',
+const groups: { title: string; text: string; more: { label: string; href: string }; features: Feature[] }[] = [
+  {
+    title: "Sign users in",
+    text: "The login methods people expect, with a hosted login page or your own UI.",
+    more: { label: "Passkeys and MFA", href: "/passkeys-mfa" },
+    features: [
+      {
+        name: "Social, password and magic link",
+        text: "Google, GitHub, Apple, Microsoft, Facebook, LinkedIn, Discord, X, Twitch and Roblox, plus email and password or a one-time link.",
+      },
+      {
+        name: "Passkeys",
+        text: "Phishing-resistant sign-in with Touch ID, Face ID, Windows Hello or a hardware key, as the first factor or the second.",
+        refs: [{ label: "W3C WebAuthn", href: REFS.webauthn }],
+      },
+      {
+        name: "Multi-factor authentication",
+        text: "Authenticator apps, email and SMS codes, and passkeys. Offered by default, and enforceable for every user.",
+        refs: [{ label: "TOTP, RFC 6238", href: REFS.totp }],
+      },
+      {
+        name: "Secure sessions",
+        text: "HTTP-only cookies for browsers and authorization code with PKCE for mobile and single-page apps.",
+        refs: [{ label: "PKCE, RFC 7636", href: REFS.pkce }],
+      },
+    ],
+  },
+  {
+    title: "Sell to enterprises",
+    text: "What a customer's IT team asks for before they sign.",
+    more: { label: "Enterprise SSO", href: "/enterprise-sso" },
+    features: [
+      {
+        name: "SAML and OIDC single sign-on",
+        text: "A connection per organization to Okta, Entra ID or any compliant identity provider. Authorizer can also be the SAML identity provider.",
+        refs: [{ label: "SAML 2.0", href: REFS.saml }],
+      },
+      {
+        name: "SCIM 2.0 provisioning",
+        text: "Users and groups follow the customer's directory, including automatic deactivation.",
+        refs: [{ label: "RFC 7644", href: REFS.scimProtocol }],
+      },
+      {
+        name: "Organizations",
+        text: "Members, roles and admins per tenant, with verified email domains that route people to their own SSO.",
+      },
+      {
+        name: "Audit logs",
+        text: "Structured records of admin and authentication events, including which agent acted for which user.",
+      },
+    ],
+  },
+  {
+    title: "Give AI agents limited access",
+    text: "An agent acts for a user without holding everything the user can do.",
+    more: { label: "Auth for AI agents", href: "/ai-agents" },
+    features: [
+      {
+        name: "Delegated tokens",
+        text: "An agent gets a five-minute token that names both itself and the user, and both must be allowed.",
+        refs: [{ label: "RFC 8693", href: REFS.tokenExchange }],
+      },
+      {
+        name: "Built-in MCP server",
+        text: "MCP clients such as Claude Code sign users in with OAuth, then ask what they may access. Read-only, and off until you enable it.",
+      },
+      {
+        name: "Expiring and per-task grants",
+        text: "Give an agent access for ten minutes, or for one task, and end it for every agent on that task at once.",
+      },
+      {
+        name: "Human approval (beta)",
+        text: "An agent asks a person to approve one action, and gets a token for only that action. Off by default.",
+      },
+    ],
+  },
+  {
+    title: "Decide who can do what",
+    text: "Permissions live next to login, so there is no second service to deploy.",
+    more: { label: "Fine-grained authorization", href: "/fine-grained-authorization" },
+    features: [
+      {
+        name: "Fine-grained authorization",
+        text: "Relationship-based checks down to a single document, from an embedded OpenFGA engine.",
+        refs: [
+          { label: "OpenFGA", href: REFS.openfga },
+          { label: "Zanzibar paper", href: REFS.zanzibar },
+        ],
+      },
+      { name: "Role-based access control", text: "Define roles, carry them in the token and require them in your API." },
+      {
+        name: "Machine-to-machine",
+        text: "Service accounts, or workload identity with Kubernetes and SPIFFE tokens so there is no secret to store.",
+        refs: [{ label: "RFC 7523", href: REFS.jwtBearer }],
+      },
+      {
+        name: "Allowed-object lists",
+        text: "Ask which documents a user may see, then use the answer to filter a page, a search or a RAG query.",
+      },
+    ],
+  },
+  {
+    title: "Run it your way",
+    text: "One process, configured by command-line flags.",
+    more: { label: "Self-hosted authentication", href: "/self-hosted-authentication" },
+    features: [
+      {
+        name: "Deploy anywhere",
+        text: "Docker, Kubernetes with Helm, a plain binary, or one-click on Railway, Render, Heroku and Koyeb.",
+      },
+      {
+        name: "Webhooks and email templates",
+        text: "React to sign-ups, logins and access changes, and send emails in your own words.",
+      },
+      {
+        name: "Metrics and health checks",
+        text: "Prometheus metrics on their own listener, with liveness and readiness endpoints.",
+        refs: [{ label: "Prometheus", href: REFS.prometheus }],
+      },
+      {
+        name: "Hardened defaults",
+        text: "Rate limiting, brute-force lockout, CSRF protection, security headers and an at-rest encryption key.",
+      },
+    ],
+  },
 ];
 
 export default function Features() {
-	return (
-		<div className="container mx-auto my-20 max-w-7xl px-4 md:px-0">
-			<div className="mb-14 text-center">
-				<span className="inline-block text-xs font-semibold tracking-widest uppercase text-blue-600 bg-blue-50 rounded-full px-3 py-1 mb-4">
-					Everything you need
-				</span>
-				<h2 className="font-roboto text-3xl sm:text-4xl font-semibold tracking-tight text-gray-900">
-					The hardest part of app development,{' '}
-					<span className="text-blue-600">
-						made simple
-					</span>
-				</h2>
-				<p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
-					Use Authorizer off the shelf and ship a complete auth experience in
-					minutes—so you can stay focused on your core product, not on building
-					identity from scratch.
-				</p>
-				<div className="mt-6 flex flex-wrap justify-center gap-2">
-					{pillars.map((p) => (
-						<span
-							key={p}
-							className="inline-flex items-center rounded-full border border-gray-200 bg-white px-4 py-1.5 text-sm font-semibold text-gray-700 shadow-sm"
-						>
-							{p}
-						</span>
-					))}
-				</div>
-			</div>
-			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-				{features.map((item) => (
-					<div
-						className="group rounded-2xl border border-gray-200 bg-white p-7 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md hover:border-blue-200"
-						key={item.position}
-					>
-						<div className="flex items-center mb-5">
-							<span className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 transition-colors duration-200 group-hover:bg-blue-100">
-								{item.icon}
-							</span>
-							<div className="ml-4 text-lg font-semibold text-gray-900">
-								{item.label}
-							</div>
-						</div>
-						<p className="leading-relaxed text-gray-500 text-md">
-							{item.description}
-						</p>
-						{item.refs && (
-							<ul className="mt-4 flex flex-wrap gap-2">
-								{item.refs.map((ref) => (
-									<li key={ref.href}>
-										<ExtLink
-											href={ref.href}
-											className="inline-flex items-center rounded-full border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs font-medium text-gray-600 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 transition-colors duration-200"
-										>
-											{ref.label} ↗
-										</ExtLink>
-									</li>
-								))}
-							</ul>
-						)}
-					</div>
-				))}
-			</div>
-		</div>
-	);
+  return (
+    <Section
+      id="features"
+      title="Everything after the login form is included"
+      lead="SSO, provisioning and fine-grained permissions are part of the open-source server. There is no enterprise edition to upgrade to."
+    >
+      <div className="divide-y divide-slate-200 border-t border-slate-200">
+        {groups.map((g) => (
+          <div key={g.title} className="grid gap-8 py-12 lg:grid-cols-[1fr_2.4fr]">
+            <div>
+              <h3 className="text-xl font-bold text-slate-900">{g.title}</h3>
+              <p className="mt-2 leading-relaxed text-slate-600">{g.text}</p>
+              <Link
+                href={g.more.href}
+                className="mt-4 inline-block font-semibold text-blue-600 underline-offset-4 hover:underline"
+              >
+                {g.more.label}
+              </Link>
+            </div>
+            <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+              {g.features.map((f) => (
+                <div key={f.name}>
+                  <dt className="font-semibold text-slate-900">{f.name}</dt>
+                  <dd className="mt-1.5 leading-relaxed text-slate-600">
+                    {f.text}
+                    {f.refs && (
+                      <span className="mt-1.5 flex flex-wrap gap-x-4 text-sm">
+                        {f.refs.map((r) => (
+                          <ExtLink
+                            key={r.href}
+                            href={r.href}
+                            className="text-slate-500 underline decoration-slate-300 underline-offset-4 hover:text-blue-600"
+                          >
+                            {r.label}
+                          </ExtLink>
+                        ))}
+                      </span>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
 }

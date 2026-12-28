@@ -2,9 +2,28 @@
 @tailwind components;
 @tailwind utilities;
 
-.authorizer-login input,
+html {
+	scroll-behavior: smooth;
+}
+
+:focus-visible {
+	outline: 2px solid #3b82f6;
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+	}
+}
+
 .authorizer-demo input {
-	border: 1px solid rgb(59 130 246 / var(--tw-bg-opacity, 1)) !important;
+	border: 1px solid #94a3b8 !important;
 }
 
 /*
@@ -14,7 +33,6 @@
  */
 .authorizer-demo {
 	width: 100%;
-	max-width: 100%;
 	overflow-x: hidden;
 }
 
@@ -29,4 +47,11 @@
 }
 .scrollbar-none {
 	scrollbar-width: none;
+}
+
+/* No ligatures in code: "--flag" and "://" must read exactly as typed. */
+pre,
+code,
+.font-mono {
+	font-variant-ligatures: none;
 }

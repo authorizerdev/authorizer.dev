@@ -1,6 +1,6 @@
 # Authorizer
 
-> Authorizer is an open-source authentication and authorization server you self-host on your own infrastructure. It implements OAuth2 and OpenID Connect, adds fine-grained authorization (embedded OpenFGA), and ships auth for AI agents (built-in MCP server, RFC 8693 delegation). Every user record stays in a database you control—the "own your identity layer" alternative to hosted identity platforms, with no per-seat auth tax.
+> Authorizer is open-source auth for users and AI agents: an authentication and authorization server you self-host on your own infrastructure. It implements OAuth2 and OpenID Connect, adds fine-grained authorization (embedded OpenFGA), and ships auth for AI agents (built-in MCP server, RFC 8693 delegation). User records stay in a database you control, and there is no per-user fee.
 
 ## What it is
 - Open-source (self-hosted) authentication and authorization server; a single Go binary configured entirely by CLI flags.
@@ -9,29 +9,36 @@
 - Enterprise: organizations and multi-tenancy, SAML 2.0 (Service Provider and Identity Provider), per-org OIDC SSO, SCIM 2.0 provisioning, verified domains with home-realm discovery.
 - Authorization: role-based access control (RBAC) plus fine-grained, relationship-based authorization with an embedded OpenFGA (Zanzibar) engine.
 - Machine identity: service accounts, client credentials, and secretless workload identity (RFC 7523 JWT client assertions, SPIFFE, Kubernetes).
-- APIs: GraphQL, REST, and gRPC, all generated from one service definition. SDKs for Go, JavaScript/TypeScript, and React (Python pre-release; Vue and Svelte beta).
+- APIs: GraphQL, REST, and gRPC, all generated from one service definition. SDKs for JavaScript/TypeScript, React, Go, and Python (Vue and Svelte beta).
 - Operations: webhooks, audit logs, Prometheus metrics, rate limiting, customizable email templates.
 
 ## AI agents and MCP
-- Built-in Model Context Protocol (MCP) server at /mcp: MCP hosts such as Claude and Cursor sign users in with OAuth 2.1 and call profile and permission-check tools.
-- MCP-ready OAuth: protected resource metadata (RFC 9728), authorization server metadata (RFC 8414), resource indicators (RFC 8707), Client ID Metadata Documents, and optional Dynamic Client Registration, behind a consent screen.
+- Built-in Model Context Protocol (MCP) server at /mcp: MCP clients such as Claude Code sign users in with OAuth and call read-only profile and permission-check tools. Off by default (--mcp-enabled; Claude Code sign-in also needs --enable-client-id-metadata-document).
+- MCP-ready OAuth: protected resource metadata (RFC 9728), authorization server metadata (RFC 8414), resource indicators (RFC 8707), and opt-in client registration (Client ID Metadata Documents or Dynamic Client Registration) behind a consent screen.
 - Agent delegation: RFC 8693 token exchange issues a token carrying both the user (sub) and the agent (act), with scopes narrowed to what both are allowed.
 - Agent-aware authorization: FGA checks for a delegated token require both the agent and the user to hold the permission; audit logs record the acting agent.
 - Permission-aware RAG: filter retrieved documents by the user's FGA permissions before they reach the model.
+- Human approval for sensitive actions: OpenID CIBA (beta, 2.5.0+) lets a user approve one specific agent action.
 
 ## Key differentiators
-- Data sovereignty: user directory lives in your own database, not a vendor dashboard.
+- User data is stored in your own database.
 - Database-agnostic: 17 backends across SQL, NoSQL, and graph (PostgreSQL, MySQL, MariaDB, SQLite, libSQL/Turso, SQL Server, YugabyteDB, CockroachDB, PlanetScale, SereneDB, MongoDB, Cassandra, ScyllaDB, ArangoDB, AWS DynamoDB, Couchbase, SurrealDB).
-- Cost predictable: open source; pay for infrastructure, not per-seat usage.
+- No per-user fee: you pay for the infrastructure it runs on.
 - Deploy anywhere: Docker, Kubernetes (Helm), binary, Railway, Render, Heroku, Fly.io, Koyeb.
 
 ## Best for
-Teams with data-residency or compliance needs (GDPR/HIPAA), cost-conscious developers avoiding per-seat SaaS pricing, engineering teams that want to own their authentication infrastructure, and teams building AI agents or MCP servers that need user-delegated, auditable access.
+Teams that need to control where user data is stored, teams that want to run their own authentication, and teams building AI agents or MCP servers that need user-delegated, auditable access.
 
 ## Docs
 - Full documentation index for LLMs: https://docs.authorizer.dev/llms.txt
 - All documentation in one file: https://docs.authorizer.dev/llms-full.txt
 - Getting started: https://docs.authorizer.dev/getting-started
+- React quickstart: https://docs.authorizer.dev/getting-started/react
+- Next.js quickstart: https://docs.authorizer.dev/getting-started/nextjs
+- Node.js quickstart: https://docs.authorizer.dev/getting-started/nodejs
+- Go quickstart: https://docs.authorizer.dev/getting-started/go
+- Python quickstart: https://docs.authorizer.dev/getting-started/python
+- FAQ: https://docs.authorizer.dev/faq
 - Server configuration (all CLI flags): https://docs.authorizer.dev/core/server-config
 - MCP server: https://docs.authorizer.dev/core/mcp
 - Fine-grained authorization (OpenFGA): https://docs.authorizer.dev/core/authorization
@@ -39,10 +46,28 @@ Teams with data-residency or compliance needs (GDPR/HIPAA), cost-conscious devel
 - Agent identity and permissions: https://docs.authorizer.dev/enterprise/agent-identity
 
 ## Pages
-- AI agents (delegation, agent ∩ user permissions, time-limited grants): https://authorizer.dev/ai-agents
+- Self-hosted authentication: https://authorizer.dev/self-hosted-authentication
+- Enterprise SSO (SAML, OIDC, SCIM per organization): https://authorizer.dev/enterprise-sso
+- Passkeys and MFA: https://authorizer.dev/passkeys-mfa
+- Machine-to-machine auth and workload identity: https://authorizer.dev/machine-to-machine
+- AI agents (delegation, agent-and-user permission checks, time-limited grants): https://authorizer.dev/ai-agents
 - MCP authentication and authorization: https://authorizer.dev/mcp-auth
 - Fine-grained authorization (embedded OpenFGA): https://authorizer.dev/fine-grained-authorization
-- Comparisons with Auth0, Clerk, Keycloak, SuperTokens, Zitadel and Ory (sourced): https://authorizer.dev/alternatives
+- All comparisons (every competitor claim is sourced): https://authorizer.dev/alternatives
+- Authorizer vs Auth0: https://authorizer.dev/alternatives/auth0
+- Authorizer vs Clerk: https://authorizer.dev/alternatives/clerk
+- Authorizer vs Keycloak: https://authorizer.dev/alternatives/keycloak
+- Authorizer vs SuperTokens: https://authorizer.dev/alternatives/supertokens
+- Authorizer vs Zitadel: https://authorizer.dev/alternatives/zitadel
+- Authorizer vs Ory: https://authorizer.dev/alternatives/ory
+- Authorizer vs Firebase Authentication: https://authorizer.dev/alternatives/firebase-auth
+- Authorizer vs Amazon Cognito: https://authorizer.dev/alternatives/aws-cognito
+- Authorizer vs Supabase Auth: https://authorizer.dev/alternatives/supabase-auth
+- Authorizer vs WorkOS: https://authorizer.dev/alternatives/workos
+- Authorizer vs FusionAuth: https://authorizer.dev/alternatives/fusionauth
+- Authorizer vs authentik: https://authorizer.dev/alternatives/authentik
+- Authorizer vs Logto: https://authorizer.dev/alternatives/logto
+- Authorizer vs Better Auth: https://authorizer.dev/alternatives/better-auth
 
 ## Links
 - Website: https://authorizer.dev
@@ -51,4 +76,6 @@ Teams with data-residency or compliance needs (GDPR/HIPAA), cost-conscious devel
 - Source code (GitHub): https://github.com/authorizerdev/authorizer
 - Changelog: https://github.com/authorizerdev/authorizer/blob/main/CHANGELOG.md
 - npm (JS SDK): https://www.npmjs.com/package/@authorizerdev/authorizer-js
+- Example apps: https://github.com/authorizerdev/examples
+- Agent skills for Claude Code, Cursor and Codex: https://github.com/authorizerdev/skills
 - Community (Discord): https://discord.gg/Zv2D5h6kkK

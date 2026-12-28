@@ -4,12 +4,17 @@ module.exports = {
 		'./components/**/*.{js,ts,jsx,tsx}',
 	],
 	theme: {
-		fontFamily: {
-			'major-mono': ['Major Mono Display', 'monospace'],
-		},
 		extend: {
+			colors: {
+				tint: '#f0f6ff',
+			},
+			boxShadow: {
+				panel: '0 1px 2px rgb(15 23 42 / 0.04), 0 12px 32px -12px rgb(30 64 175 / 0.14)',
+			},
 			fontFamily: {
-				roboto: ['var(--font-roboto)', 'sans-serif'],
+				sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+				mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
+				wordmark: ['var(--font-wordmark)', 'monospace'],
 			},
 		},
 	},

@@ -7,36 +7,12 @@ export const SITE_URL =
 
 export const SITE_NAME = "Authorizer";
 
-/**
- * Primary Open Graph image (`og:image`). Used by Facebook, LinkedIn, Slack,
- * Discord, WhatsApp, Telegram, iMessage, Pinterest, and other consumers of
- * Open Graph tags. Pixel size must match the file under `public/`.
- */
-export const OG_IMAGE_PATH = "/images/authorizer-og.png";
-
-/** Absolute URL for `og:image` (HTTPS, no redirects). */
-export const OG_IMAGE_URL = `${SITE_URL}${OG_IMAGE_PATH}`;
-
-/** Pixel size of `authorizer-og.png` — must match the asset or previews break. */
-export const OG_IMAGE_WIDTH = 1200;
-export const OG_IMAGE_HEIGHT = 800;
-
-export const OG_IMAGE_TYPE = "image/png" as const;
-
-/**
- * X (Twitter) `summary_large_image` expects a 2:1 image (see X Cards docs).
- * Separate asset avoids wrong crops and crawler issues when `og:image` is not 2:1.
- */
-export const TWITTER_CARD_IMAGE_PATH = "/images/authorizer-og-x.png";
-
-export const TWITTER_CARD_IMAGE_URL = `${SITE_URL}${TWITTER_CARD_IMAGE_PATH}`;
-
-export const TWITTER_CARD_IMAGE_WIDTH = 1200;
-export const TWITTER_CARD_IMAGE_HEIGHT = 600;
+/** Homepage <title>, ≤ 60 chars so search results don't cut it off. */
+export const HOME_TITLE = "Authorizer: Open-Source, Self-Hosted Auth Server";
 
 /** ~155 chars for meta description snippets */
 export const META_DESCRIPTION =
-  "Own your identity layer. Self-host open-source auth—OAuth2, OIDC, SAML SSO, SCIM, passkeys, MFA, OpenFGA—with permission-aware AI on your own data.";
+  "Open-source, self-hosted auth for users and AI agents: login, passkeys, MFA, SAML SSO, SCIM, OpenFGA permissions and MCP, on your own database.";
 
 export const DEFAULT_DESCRIPTION =
-  "Own your identity layer with open-source authentication and authorization you self-host. OAuth2, OpenID Connect, SAML 2.0 enterprise SSO, SCIM 2.0 provisioning, passkeys, MFA, organizations, machine-to-machine auth, and fine-grained authorization (OpenFGA) for permission-aware AI and RAG. GraphQL, REST, and gRPC APIs with Go, Python, JS, React, Vue, and Svelte SDKs—your users stay in your own database, not someone else's dashboard. No per-seat auth tax.";
+  "Authorizer is an open-source (Apache-2.0) authentication and authorization server you host yourself. It provides OAuth2 and OpenID Connect, SAML 2.0 enterprise SSO, SCIM 2.0 provisioning, passkeys, MFA, organizations, machine-to-machine auth, fine-grained authorization with embedded OpenFGA, and delegated access for AI agents, over GraphQL, REST, gRPC and MCP. Users stay in your own database, and there is no per-user fee.";

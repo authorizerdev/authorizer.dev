@@ -1,241 +1,135 @@
-import { FaRobot, FaUserShield, FaBolt, FaLock, FaPlug } from "react-icons/fa";
-import ExtLink from "./ExtLink";
+import Link from "next/link";
 import { REFS } from "../constants/links";
+import { AGENT_CHECK } from "../constants/snippets";
+import ExtLink from "./ExtLink";
+import { BUTTON, Code, CopyButton, Section } from "./ui";
 
-/**
- * Flagship use-case section: permission-aware AI / RAG powered by Authorizer's
- * embedded OpenFGA (relationship-based, Zanzibar-style) authorization engine.
- *
- * Written answer-first and self-contained for AEO (featured snippets, People
- * Also Ask) and GEO (citation by AI answer engines). The "two users, one
- * question, two answers" narrative mirrors the live demo and blog post so the
- * homepage, blog, and docs tell one consistent story.
- */
-const guarantees = [
+/** How an agent gets access. Each step is a real request; see docs enterprise/agent-identity. */
+const steps = [
+  { title: "The user signs in", body: "Your app gets the user's token, as it does for any login." },
   {
-    icon: <FaUserShield className="text-blue-500 text-2xl" />,
-    title: "Filter before you retrieve",
-    body: "Authorizer answers “what may this user see?” with the user’s own token. That allow-list becomes a vector-search filter, so forbidden documents are never scored, never retrieved, never placed in the prompt.",
+    title: "The agent asks for its own",
+    body: "It exchanges the user's token and its own for one that names both, and lasts five minutes.",
   },
   {
-    icon: <FaLock className="text-blue-500 text-2xl" />,
-    title: "Fail closed by default",
-    body: "Authorizer unreachable, token missing, or permission list truncated? The pipeline denies instead of leaking. An empty allow-list returns a refusal without ever calling the model.",
+    title: "Your API checks before it answers",
+    body: "It asks Authorizer about each object. The agent and the user must both be allowed, or the answer is no.",
   },
   {
-    icon: <FaBolt className="text-blue-500 text-2xl" />,
-    title: "Revoke in one call",
-    body: "Permissions live in relationship tuples, not in your vector index. Off-board a contractor with a single delete—their very next question is denied. No re-embedding, no re-indexing, no re-login.",
+    title: "You can see who did what",
+    body: "Each exchange goes in the audit log, with the agent and the user it acted for.",
+  },
+];
+
+/** Mirrors the live RAG demo and blog post, so homepage, blog and docs tell one story. */
+const answers = [
+  {
+    who: "alice@acme",
+    team: "engineering",
+    allowed: ["onboarding_guide", "tech_stack"],
+    answer: "I don't have that information in the knowledge base.",
   },
   {
-    icon: <FaRobot className="text-blue-500 text-2xl" />,
-    title: "A hijacked agent can’t reach further than it was trusted with",
-    body: "The subject is pinned server-side—an agent can never ask on someone else’s behalf. And an agent acting for a user gets the intersection of what the agent is trusted with and what that user can see, never the user’s full reach. Prompt-inject it all you like: it cannot open a door it was not given.",
+    who: "carol@acme",
+    team: "finance",
+    allowed: ["onboarding_guide", "q4_report"],
+    answer: "Q4 revenue was $14.2M with a 26-month runway at current burn.",
   },
 ];
 
 export default function AiUseCase() {
   return (
-    <section
-      className="container mx-auto max-w-7xl my-20 px-4 md:px-0"
-      aria-labelledby="ai-usecase-heading"
+    <Section
+      id="ai"
+      tone="tint"
+      title="Permissions your AI can't talk its way around"
+      lead="Prompts can be tricked. With Authorizer, the decision about what an agent may reach is made outside the model, so an injected instruction can't grant new access."
     >
-      <div className="text-center mb-12">
-        <span className="inline-block text-xs font-semibold tracking-widest uppercase text-blue-600 bg-blue-50 rounded-full px-3 py-1 mb-4">
-          Fine-grained authorization · AI / RAG
-        </span>
-        <h2
-          id="ai-usecase-heading"
-          className="font-roboto text-3xl sm:text-4xl font-semibold tracking-tight text-gray-900"
-        >
-          Authorization your AI can&apos;t talk its way around
-        </h2>
-        <p className="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">
-          Authorizer ships an embedded{" "}
-          <ExtLink href={REFS.openfga} className="font-semibold text-blue-600 hover:text-blue-500 underline-offset-2 hover:underline">
+      <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-12">
+        <ol className="space-y-7">
+          {steps.map((s, i) => (
+            <li key={s.title} className="flex gap-4">
+              <span
+                aria-hidden
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white"
+              >
+                {i + 1}
+              </span>
+              <div>
+                <h3 className="text-lg font-semibold text-slate-900">{s.title}</h3>
+                <p className="mt-1 leading-relaxed text-slate-600">{s.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-panel">
+          <div className="flex items-center justify-between gap-4 border-b border-slate-200 py-2.5 pl-5 pr-3">
+            <p className="text-sm font-medium text-slate-700">Step 3, as a request</p>
+            <CopyButton text={AGENT_CHECK} label="Copy the permission check" />
+          </div>
+          <Code>{AGENT_CHECK}</Code>
+          <ul className="space-y-1.5 border-t border-slate-200 px-5 py-4 font-mono text-[13px] text-slate-900">
+            <li className="flex justify-between gap-4">
+              document:q4-plan <span className="font-semibold text-emerald-700">allowed: true</span>
+            </li>
+            <li className="flex justify-between gap-4">
+              document:payroll <span className="font-semibold text-red-700">allowed: false</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <figure className="mt-16 border-t border-slate-200 pt-12">
+        <h3 className="text-2xl font-bold tracking-tight text-slate-900">
+          One question, two people, two answers
+        </h3>
+        <figcaption className="mb-6 mt-3 max-w-3xl leading-relaxed text-slate-600">
+          The same check works for search and RAG. Ask the embedded{" "}
+          <ExtLink
+            href={REFS.openfga}
+            className="text-slate-900 underline decoration-slate-400 underline-offset-4 hover:decoration-slate-900"
+          >
             OpenFGA
           </ExtLink>{" "}
-          engine—the open-source implementation of Google&apos;s{" "}
-          <ExtLink href={REFS.zanzibar}>Zanzibar</ExtLink> relationship-based
-          access control. The same server that logs your users in also answers{" "}
-          <span className="font-semibold text-gray-800">
-            “can this user view this document?”
-          </span>{" "}
-          in-process, so you can build AI assistants and RAG pipelines that
-          respect who is allowed to see what—fully self-hosted, on your own
-          hardware.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-        {/* The story: two users, one question, two answers */}
-        <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm flex flex-col">
-          <h3 className="text-lg font-semibold text-gray-900">
-            Same question. Two people. Two answers.
-          </h3>
-          <p className="mt-2 text-gray-600">
-            Vector search has no concept of “need to know”—semantically close
-            means retrieved. Authorizer puts the permission boundary{" "}
-            <span className="font-semibold text-gray-800">inside</span> the
-            retrieval step, so the model can never leak what it was never shown.
-          </p>
-          <div className="mt-5 rounded-xl bg-gray-900 text-gray-100 p-5 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
-            <div className="text-emerald-300">
-              👤 alice@acme (engineering)
-            </div>
-            <div className="text-gray-400">
-              ❓ What was our Q4 revenue and cash runway?
-            </div>
-            <div className="text-gray-100">
-              💬 I don&apos;t have that information in the knowledge base.
-            </div>
-            <div className="mt-4 text-emerald-300">
-              👤 carol@acme (finance)
-            </div>
-            <div className="text-gray-400">
-              ❓ What was our Q4 revenue and cash runway?
-            </div>
-            <div className="text-gray-100">
-              💬 Q4 revenue was $14.2M with a 26-month runway at current burn.
-            </div>
-          </div>
-          <p className="mt-4 text-sm text-gray-500">
-            Alice isn&apos;t shown an “access denied.” The finance report simply
-            never existed in her search results—it was never a candidate, never
-            in the prompt.
-          </p>
-        </div>
-
-        {/* How it works: two API calls */}
-        <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm flex flex-col">
-          <h3 className="text-lg font-semibold text-gray-900">
-            Permissions are relationships, not roles
-          </h3>
-          <p className="mt-2 text-gray-600">
-            Grant access by writing facts, not code. Ask Authorizer for the
-            user&apos;s allow-list, then hand it to your vector store as a filter.
-          </p>
-          <div className="mt-5 rounded-xl bg-gray-900 text-gray-100 p-5 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
-            <div className="text-sky-300">{`// 1. Ask as the user — subject pinned from their JWT`}</div>
-            <div>
-              <span className="text-pink-300">list_permissions</span>(relation:{" "}
-              <span className="text-amber-300">&quot;can_view&quot;</span>,
-            </div>
-            <div className="pl-4">
-              object_type:{" "}
-              <span className="text-amber-300">&quot;document&quot;</span>)
-            </div>
-            <div className="text-gray-400">
-              {`// alice → ["onboarding_guide", "tech_stack"]`}
-            </div>
-            <div className="mt-4 text-sky-300">{`// 2. Pre-filter the vector search — forbidden chunks`}</div>
-            <div className="text-sky-300">{`//    are never scored`}</div>
-            <div>
-              <span className="text-pink-300">match</span>(source ∈ allowed)
-            </div>
-          </div>
-          <p className="mt-4 text-sm text-gray-500">
-            Same <code className="text-gray-700">check_permissions</code> /{" "}
-            <code className="text-gray-700">list_permissions</code> helpers ship
-            in the Go, JavaScript, and Python SDKs.
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {guarantees.map((g) => (
-          <div
-            key={g.title}
-            className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
-          >
-            <div className="flex items-center mb-3">
-              {g.icon}
-              <h3 className="ml-3 text-base font-semibold text-gray-900">
-                {g.title}
-              </h3>
-            </div>
-            <p className="text-sm text-gray-600 leading-relaxed">{g.body}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* Built-in MCP server highlight */}
-      <div className="mt-8 rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-pink-50 p-8">
-        <div className="flex flex-col lg:flex-row lg:items-center gap-6">
-          <div className="flex-1">
-            <div className="flex items-center gap-3 mb-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white shadow-sm">
-                <FaPlug className="text-blue-600 text-xl" />
-              </span>
-              <h3 className="text-xl font-semibold text-gray-900">
-                Built-in MCP server
-              </h3>
-            </div>
-            <p className="text-gray-700 leading-relaxed max-w-2xl">
-              Authorizer ships a built-in{" "}
-              <ExtLink
-                href={REFS.mcp}
-                className="font-semibold text-blue-700 hover:text-blue-600 underline-offset-2 hover:underline"
-              >
-                Model Context Protocol (MCP)
-              </ExtLink>{" "}
-              server, so an AI assistant can ask{" "}
-              <span className="font-semibold text-gray-900">
-                “is this user allowed to see this?”
-              </span>{" "}
-              as a tool—before it retrieves or summarizes anything. It exposes a
-              curated, <span className="font-semibold text-gray-900">read-only</span>{" "}
-              subset (<code className="text-gray-800">profile</code>,{" "}
-              <code className="text-gray-800">check_permissions</code>,{" "}
-              <code className="text-gray-800">list_permissions</code>)—no token
-              minting, no account mutation. It&apos;s built into the server at{" "}
-              <code className="text-gray-800">/mcp</code>, every call carries the
-              caller&apos;s own token bound to that endpoint, and the model never
-              escalates beyond that token&apos;s subject.
-            </p>
-          </div>
-          <div className="lg:w-64 shrink-0">
-            <div className="rounded-xl bg-white border border-gray-200 p-4 shadow-sm">
-              <div className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">
-                Works with
-              </div>
-              <ul className="space-y-1.5 text-sm font-medium text-gray-700">
-                <li>Claude Desktop</li>
-                <li>Claude Code</li>
-                <li>Cursor</li>
-                <li>Any MCP-compatible host</li>
+          engine what a person may see before you retrieve, and the model never receives the rest. Both
+          people here asked:{" "}
+          <span className="font-semibold text-slate-900">“What was our Q4 revenue and cash runway?”</span>
+        </figcaption>
+        <div className="grid gap-5 lg:grid-cols-2">
+          {answers.map((a) => (
+            <div key={a.who} className="rounded-xl border border-slate-200 bg-white p-6 shadow-panel">
+              <p className="font-semibold text-slate-900">
+                {a.who} <span className="font-normal text-slate-500">({a.team})</span>
+              </p>
+              <p className="mt-4 text-sm text-slate-500">May see</p>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {a.allowed.map((d) => (
+                  <li key={d} className="rounded-md bg-blue-50 px-2.5 py-1 font-mono text-[13px] text-blue-800">
+                    {d}
+                  </li>
+                ))}
               </ul>
+              <p className="mt-5 border-t border-slate-200 pt-5 leading-relaxed text-slate-800">{a.answer}</p>
             </div>
-          </div>
+          ))}
         </div>
-      </div>
+      </figure>
 
-      <div className="mt-10 text-center">
+      <div className="mt-12 flex flex-wrap gap-3">
+        <Link href="/ai-agents" className={BUTTON.primary}>
+          Auth for AI agents
+        </Link>
+        <Link href="/mcp-auth" className={BUTTON.secondary}>
+          Auth for MCP servers
+        </Link>
         <a
           href="https://blog.authorizer.dev/permission-aware-rag-authorizer-openfga-qdrant"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block text-white bg-blue-500 hover:bg-blue-400 font-medium rounded-lg text-lg px-8 py-4 mr-2 mb-2 shadow-sm hover:shadow-md transition-all duration-200"
+          className={BUTTON.secondary}
         >
-          Read the permission-aware RAG walkthrough
-        </a>
-        <a
-          href="https://docs.authorizer.dev/core/fga-guide"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block text-blue-600 hover:text-blue-500 font-medium text-lg px-6 py-4 underline-offset-2 hover:underline"
-        >
-          See the FGA guide →
-        </a>
-        <a
-          href="https://docs.authorizer.dev/core/mcp"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block text-blue-600 hover:text-blue-500 font-medium text-lg px-6 py-4 underline-offset-2 hover:underline"
-        >
-          MCP server docs →
+          Build the RAG example
         </a>
       </div>
-    </section>
+    </Section>
   );
 }

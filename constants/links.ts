@@ -42,6 +42,11 @@ export const REFS = {
   docker: "https://www.docker.com",
   kubernetes: "https://kubernetes.io",
   helm: "https://helm.sh",
+  /** Our two published templates, without the referral code: the source of the Railway stat. */
+  railwayTemplates: [
+    "https://railway.com/deploy/authorizer",
+    "https://railway.com/deploy/authorizer-1",
+  ],
   railway:
     "https://railway.com/deploy/authorizer-1?referralCode=FEF4uT&utm_medium=integration&utm_source=template&utm_campaign=generic",
   heroku:
@@ -51,6 +56,13 @@ export const REFS = {
   // Authorizer properties
   github: "https://github.com/authorizerdev/authorizer",
   docs: "https://docs.authorizer.dev",
+  quickstart: "https://docs.authorizer.dev/getting-started",
+  examples: "https://github.com/authorizerdev/examples",
+  skills: "https://github.com/authorizerdev/skills",
+  llms: "https://docs.authorizer.dev/llms.txt",
+  dockerHub: "https://hub.docker.com/r/lakhansamani/authorizer",
+  quay: "https://quay.io/repository/authorizer/authorizer",
+  npm: "https://www.npmjs.com/package/@authorizerdev/authorizer-js",
   blog: "https://blog.authorizer.dev",
   discord: "https://discord.gg/Zv2D5h6kkK",
   license: "https://github.com/authorizerdev/authorizer/blob/main/LICENSE",
@@ -87,4 +99,5 @@ export const DATABASE_SITES = {
   CockroachDB: "https://www.cockroachlabs.com/",
   SereneDB: "https://www.serenedb.com/",
   SurrealDB: "https://surrealdb.com/",
+  "libSQL (Turso)": "https://turso.tech/",
 } as const;

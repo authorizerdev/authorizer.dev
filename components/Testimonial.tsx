@@ -1,3 +1,6 @@
+import { REFS } from "../constants/links";
+import { Section } from "./ui";
+
 const testimonials = [
 	{
 		description:
@@ -25,60 +28,43 @@ const testimonials = [
 
 export default function Testimonials() {
 	return (
-		<div className="">
-			<div className="container mx-auto my-20 max-w-7xl px-4 md:px-0">
-				<h2 className="text-3xl sm:text-4xl text-center mb-3 font-semibold tracking-tight text-gray-900">
-					Loved by developers
-				</h2>
-				<p className="text-center text-gray-600 mb-10 text-lg">
-					Join our community on{' '}
-					<a
-						href="https://discord.gg/Zv2D5h6kkK"
-						target="_blank"
-						rel="noreferrer"
-						className="text-blue-500 "
-					>
-						Discord
-					</a>
-					. You can also share your experience{' '}
+		<Section
+			id="testimonials"
+			title="What developers say"
+			lead={
+				<>
+					Questions, or a story of your own? Join the{' '}
+					<a href={REFS.discord} className="font-semibold text-blue-600 underline-offset-4 hover:underline">
+						Discord community
+					</a>{' '}
+					or{' '}
 					<a
 						href="https://docs.google.com/forms/d/e/1FAIpQLSentFcPBkpSVvDYD1cp_nckFQLPHHpGcdbkwz2nJHbGhlremg/viewform?usp=sf_link"
-						target="_blank"
-						rel="noreferrer"
-						className="text-blue-500 "
+						className="font-semibold text-blue-600 underline-offset-4 hover:underline"
 					>
-						here
-					</a>{' '}
-					and help us build more trust.
-				</p>
-				<div className="flex flex-wrap justify-center">
-					{testimonials.map((item, index) => (
-						<div
-							className="bg-white border border-gray-200 w-full md:w-72 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 mx-5 my-3 rounded-xl p-5"
-							key={`testimonial_${index}`}
-						>
-							<p className="text-gray-600 ">
-								<span className="font-bold text-blue-500 text-lg">“</span>
-								{item.description}
-								<span className="font-bold text-blue-500 text-lg">”</span>
-							</p>
-							<div className="flex items-center mt-4">
-								<div className="flex flex-col ml-2 justify-between">
-									<a
-										href={item.link}
-										target="_blank"
-										rel="noopener noreferrer"
-									>
-										<span className="font-semibold text-blue-500 text-sm">
-											- {item.user}
-										</span>
-									</a>
-								</div>
-							</div>
-						</div>
-					))}
-				</div>
+						share your experience
+					</a>
+					.
+				</>
+			}
+		>
+			<div className="gap-6 md:columns-2">
+				{testimonials.map((t) => (
+					<figure key={t.user} className="mb-6 break-inside-avoid rounded-xl border border-slate-200 p-7">
+						<blockquote className="leading-relaxed text-slate-700">{t.description}</blockquote>
+						<figcaption className="mt-5 text-sm">
+							<a
+								href={t.link}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="font-semibold text-slate-900 hover:text-blue-600"
+							>
+								{t.user}
+							</a>
+						</figcaption>
+					</figure>
+				))}
 			</div>
-		</div>
+		</Section>
 	);
 }
