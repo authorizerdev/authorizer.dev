@@ -1,4 +1,4 @@
-import { REFS } from "../constants/links";
+import { REFS, START_PATH } from "../constants/links";
 import { compact, type SiteStats } from "../lib/stats";
 import AccessMap from "./AccessMap";
 import DeployButton from "./DeployButton";
@@ -23,7 +23,7 @@ export default function Hero({ stats }: { stats: SiteStats }) {
   ];
 
   return (
-    <div className="text-slate-900">
+    <div className="overflow-x-clip text-slate-900">
       <div className={`${CONTAINER} grid items-center gap-x-16 gap-y-14 pb-16 pt-12 sm:pb-24 sm:pt-16 lg:grid-cols-[1.08fr_1fr]`}>
         <div className="min-w-0">
           <h1 className="text-balance text-[44px] font-semibold leading-[1] tracking-[-0.04em] sm:text-[72px]">
@@ -34,7 +34,7 @@ export default function Hero({ stats }: { stats: SiteStats }) {
             that access. One server you host, on your own database.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href={REFS.quickstart} className={BUTTON.primary}>
+            <a href={START_PATH} className={BUTTON.primary}>
               Get started
             </a>
             <DeployButton />

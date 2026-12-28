@@ -4,7 +4,7 @@ import FinalCta from "../../components/FinalCta";
 import Layout from "../../components/Layout";
 import PageHeader, { breadcrumbJsonLd } from "../../components/PageHeader";
 import { BUTTON, CONTAINER, FaqList, faqJsonLd, type QA } from "../../components/ui";
-import { REFS } from "../../constants/links";
+import { REFS, START_PATH } from "../../constants/links";
 import alternatives from "../../constants/alternatives.json";
 
 // `checked` in alternatives.json is the date that entry's competitor facts were
@@ -65,7 +65,7 @@ export default function AlternativePage({ alt }: { alt: Alternative }) {
       jsonLd={[breadcrumbJsonLd(crumbs), faqJsonLd(faq)]}
     >
       <PageHeader crumbs={crumbs} title={`Authorizer vs ${alt.name}`} lead={alt.summary}>
-        <a href={REFS.quickstart} className={BUTTON.primary}>
+        <a href={START_PATH} className={BUTTON.primary}>
           Try Authorizer locally
         </a>
         <a href={REFS.github} className={BUTTON.secondary}>

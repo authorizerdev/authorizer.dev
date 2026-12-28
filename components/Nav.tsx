@@ -2,7 +2,7 @@ import { Menu, Popover, Transition } from "@headlessui/react";
 import Link from "next/link";
 import { FaChevronDown, FaGithub } from "react-icons/fa";
 import { HiMenu } from "react-icons/hi";
-import { REFS } from "../constants/links";
+import { REFS, START_PATH } from "../constants/links";
 import { SOLUTIONS } from "../constants/nav";
 import Logo from "./Logo";
 
@@ -77,7 +77,7 @@ export default function Nav() {
             <FaGithub />
           </a>
           <a
-            href={REFS.quickstart}
+            href={START_PATH}
             className="hidden rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 sm:block"
           >
             Get started
@@ -88,7 +88,7 @@ export default function Nav() {
               <HiMenu />
             </Menu.Button>
             <Menu.Items className="absolute right-0 top-12 max-h-[75vh] w-72 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-lg focus:outline-none">
-              {[...SOLUTIONS, ...LINKS, { label: "Get started", href: REFS.quickstart }].map((l) => (
+              {[...SOLUTIONS, ...LINKS, { label: "Get started", href: START_PATH }].map((l) => (
                 <Menu.Item key={l.href}>
                   {({ active }) => (
                     <Link

@@ -7,7 +7,8 @@
 /**
  * Mirrors the README/docs quickstart. `--url` is required (the server refuses
  * to start without it). `--encryption-key` is separate from `--jwt-secret`
- * since 2.4.0. No `-u root`: since v2.4.9 the image's non-root user owns
+ * since 2.4.0. `--allowed-origins` lists the app's own address (3000 for Next.js,
+ * 5173 for Vite); without it the browser login fails. No `-u root`: since v2.4.9 the image's non-root user owns
  * /authorizer/data, so the named volume is writable.
  */
 export const DOCKER_QUICKSTART = `docker run -p 8080:8080 \\
@@ -16,6 +17,7 @@ export const DOCKER_QUICKSTART = `docker run -p 8080:8080 \\
   --database-type=sqlite \\
   --database-url=/authorizer/data/data.db \\
   --url=http://localhost:8080 \\
+  --allowed-origins=http://localhost:8080,http://localhost:3000,http://localhost:5173 \\
   --client-id=123456 \\
   --client-secret=secret \\
   --admin-secret=admin \\
@@ -66,14 +68,6 @@ const START = "https://docs.authorizer.dev/getting-started";
 
 export const INTEGRATIONS: Snippet[] = [
   {
-    id: "docker",
-    label: "Docker",
-    file: "Local test secrets only",
-    href: START,
-    linkText: "Getting started guide",
-    code: DOCKER_QUICKSTART,
-  },
-  {
     id: "react",
     label: "React",
     file: "App.jsx",
@@ -105,28 +99,31 @@ export default function App() {
   {
     id: "nextjs",
     label: "Next.js",
-    file: "app/api/me/route.ts",
-    install: "npm install @authorizerdev/authorizer-react jose",
+    file: "app/page.tsx",
+    install: "npm install @authorizerdev/authorizer-react",
     href: `${START}/nextjs`,
-    code: `import { createRemoteJWKSet, jwtVerify } from 'jose';
+    code: `'use client';
+import { AuthorizerProvider, Authorizer, useAuthorizer }
+  from '@authorizerdev/authorizer-react';
+import '@authorizerdev/authorizer-react/styles.css';
 
-const AUTHORIZER_URL = process.env.NEXT_PUBLIC_AUTHORIZER_URL!;
-const jwks = createRemoteJWKSet(
-  new URL(\`\${AUTHORIZER_URL}/.well-known/jwks.json\`));
+function Account() {
+  const { user, loading, logout } = useAuthorizer();
+  if (loading) return <p>Loading…</p>;
+  if (!user) return <Authorizer />; // login, signup, social, MFA
+  return <button onClick={logout}>Log out {user.email}</button>;
+}
 
-export async function GET(request: Request) {
-  const token = request.headers.get('authorization')
-    ?.replace(/^Bearer /i, '') ?? '';
-  try {
-    const { payload } = await jwtVerify(token, jwks, {
-      issuer: AUTHORIZER_URL,
-      audience: process.env.NEXT_PUBLIC_AUTHORIZER_CLIENT_ID,
-    });
-    if (payload.token_type !== 'access_token') throw new Error();
-    return Response.json({ id: payload.sub, roles: payload.roles });
-  } catch {
-    return Response.json({ error: 'unauthorized' }, { status: 401 });
-  }
+export default function Page() {
+  return (
+    <AuthorizerProvider config={{
+      authorizerURL: 'http://localhost:8080',
+      redirectURL: typeof window === 'undefined' ? '' : window.location.origin,
+      clientID: '123456',
+    }}>
+      <Account />
+    </AuthorizerProvider>
+  );
 }`,
   },
   {
@@ -200,24 +197,6 @@ async def current_user(token: str) -> dict:
     if not res.is_valid:
         raise HTTPException(401, "unauthorized")
     return res.claims`,
-  },
-  {
-    id: "mcp",
-    label: "MCP",
-    linkText: "MCP docs",
-    file: "terminal",
-    install: "claude mcp add --transport http authorizer https://auth.example.com/mcp",
-    href: "https://docs.authorizer.dev/core/mcp",
-    code: `# Start Authorizer with MCP on. Claude Code signs in
-# with the second flag.
-authorizer --url https://auth.example.com --mcp-enabled \\
-  --enable-client-id-metadata-document  # ...your other flags
-
-# Tools an agent gets, each call under the user's own token:
-#   meta               what this server supports
-#   profile            who is the current user?
-#   check_permissions  may they do this to that object?
-#   list_permissions   which objects may they access?`,
   },
   {
     id: "claude-code",

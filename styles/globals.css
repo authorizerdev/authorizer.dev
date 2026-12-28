@@ -11,6 +11,59 @@ html {
 	outline-offset: 2px;
 }
 
+/* A plain track: a filled one would look fullest when the agent has no access. */
+.agent-slider {
+	appearance: none;
+	background: linear-gradient(#5c6279, #5c6279) center / 100% 2px no-repeat;
+}
+.agent-slider::-webkit-slider-thumb {
+	appearance: none;
+	width: 28px;
+	height: 28px;
+	border: 2px solid #06113d;
+	border-radius: 50%;
+	background: #8fe0ff;
+}
+.agent-slider::-moz-range-thumb {
+	box-sizing: border-box;
+	width: 28px;
+	height: 28px;
+	border: 2px solid #06113d;
+	border-radius: 50%;
+	background: #8fe0ff;
+}
+
+/* Hero: the agent slides in and its share of the user's access opens up. */
+@media (prefers-reduced-motion: no-preference) {
+	.access-map :is(.map-agent, .map-shared) {
+		animation: 1100ms cubic-bezier(0.22, 1, 0.36, 1) 200ms backwards;
+	}
+	.access-map .map-agent {
+		animation-name: agent-in;
+	}
+	.access-map .map-shared {
+		animation-name: overlap;
+	}
+	.access-map .map-label {
+		animation: appear 300ms ease-out 900ms backwards;
+	}
+}
+@keyframes agent-in {
+	from {
+		transform: translateX(100px);
+	}
+}
+@keyframes overlap {
+	from {
+		transform: scale(0);
+	}
+}
+@keyframes appear {
+	from {
+		opacity: 0;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;

@@ -101,3 +101,6 @@ export const DATABASE_SITES = {
   SurrealDB: "https://surrealdb.com/",
   "libSQL (Turso)": "https://turso.tech/",
 } as const;
+
+/** The three setup steps on the homepage. */
+export const START_PATH = "/#start";

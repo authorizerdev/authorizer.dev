@@ -1,8 +1,8 @@
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { REFS, SDK_REPOS } from "../constants/links";
 import { AUTHORIZER_CONFIG } from "../constants/authorizer";
-import { INTEGRATIONS } from "../constants/snippets";
+import { DOCKER_QUICKSTART, INTEGRATIONS } from "../constants/snippets";
 import { Code, CopyButton, Section, Tabs } from "./ui";
 
 const DemoWidget = dynamic(() => import("./DemoWidget"), {
@@ -24,6 +24,21 @@ const sdks: { label: string; href: string; note?: string }[] = [
 ];
 
 const link = "font-semibold text-blue-600 underline-offset-4 hover:underline";
+
+function Step({ n, title, text, children }: { n: number; title: string; text: ReactNode; children: ReactNode }) {
+  return (
+    <li className="grid gap-x-12 gap-y-6 border-t-2 border-slate-900 pt-6 lg:grid-cols-[1fr_1.9fr]">
+      <div>
+        <h3 className="flex gap-4 text-2xl font-semibold tracking-[-0.02em] text-slate-900 sm:text-[32px] sm:leading-tight">
+          <span aria-hidden className="text-blue-600">{n}</span>
+          {title}
+        </h3>
+        <p className="mt-3 max-w-md leading-relaxed text-slate-600">{text}</p>
+      </div>
+      <div className="min-w-0">{children}</div>
+    </li>
+  );
+}
 
 export default function Integrate() {
   const demoRef = useRef<HTMLDivElement>(null);
@@ -76,60 +91,53 @@ export default function Integrate() {
 
   return (
     <Section
-      id="integrate"
-      title="Start the server, add login, protect your API"
-      lead="One Docker command runs it on your laptop. Then render the React component or the built-in login page, or build your own screens on the API. Any backend can verify the tokens, because Authorizer is a standard OAuth2 and OpenID Connect provider."
+      id="start"
+      title="Working login in three steps"
+      lead="Run the server, sign up, then drop login into your app. Copy each block as it is: the values already match."
     >
-      <div className="grid gap-8 lg:grid-cols-[1.45fr_1fr]">
-        <Tabs
-          name="integrations"
-          tabs={INTEGRATIONS.map((s) => ({
-            id: s.id,
-            label: s.label,
-            panel: (
-              <>
-                <div className="flex items-center justify-between gap-4 border-b border-slate-200 py-2.5 pl-5 pr-3">
-                  {s.install ? (
-                    <code className="overflow-x-auto whitespace-nowrap font-mono text-[13px] text-blue-800 scrollbar-none">
-                      {s.install}
-                    </code>
-                  ) : (
-                    <span className="text-sm text-slate-600">
-                      {s.id === "docker" ? "Then open localhost:8080/app to sign up" : "Let your coding agent set it up"}
-                    </span>
-                  )}
-                  <CopyButton text={s.code} label={`Copy the ${s.label} code`} />
-                </div>
-                <Code className="min-h-[340px]">{s.code}</Code>
-                <div className="flex justify-between gap-4 border-t border-slate-200 px-5 py-3.5 text-sm">
-                  <span className={s.install ? "font-mono text-slate-500" : "text-slate-500"}>{s.file}</span>
-                  <a href={s.href} className="font-semibold text-blue-700 hover:text-blue-800">
-                    {s.linkText ?? `Full ${s.label} guide`}
-                  </a>
-                </div>
-              </>
-            ),
-          }))}
-        />
-
-        <div
-          id="demo"
-          ref={demoRef}
-          onClickCapture={rememberSocialLogin}
-          className="flex scroll-mt-24 flex-col rounded-xl border border-slate-200"
+      <ol className="space-y-14 sm:space-y-20">
+        <Step
+          n={1}
+          title="Run the server"
+          text={
+            <>
+              You need Docker. Your users are kept in a SQLite file, and you can move to your own database later. No
+              Docker? <a href={REFS.railway} className={link}>Deploy on Railway</a> instead.
+            </>
+          }
         >
-          <p className="border-b border-slate-200 px-6 py-4 text-sm text-slate-600">
-            <strong className="font-semibold text-slate-900">Live demo.</strong> This is the React
-            component, connected to a real server.
-          </p>
-          <div className="flex min-h-[420px] flex-1 flex-col items-center justify-center gap-4 p-6">
+          <div className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <div className="flex items-center justify-between gap-4 border-b border-slate-200 bg-slate-50 py-2 pl-5 pr-3">
+              <span className="text-sm text-slate-600">Terminal. Test secrets, for your laptop only.</span>
+              <CopyButton text={DOCKER_QUICKSTART} label="Copy the Docker command" />
+            </div>
+            <Code>{DOCKER_QUICKSTART}</Code>
+          </div>
+        </Step>
+
+        <Step
+          n={2}
+          title="Sign up"
+          text={
+            <>
+              Open <code className="font-mono text-[0.9em] text-slate-900">localhost:8080/app</code> and create your
+              first user. This is the same form, running live on our demo server. Try it here.
+            </>
+          }
+        >
+          <div
+            id="demo"
+            ref={demoRef}
+            onClickCapture={rememberSocialLogin}
+            className="flex min-h-[420px] scroll-mt-24 flex-col items-center justify-center rounded-xl border border-slate-200 p-6"
+          >
             {demoFailed && (
-              <p className="max-w-xs text-center text-sm leading-relaxed text-slate-600">
+              <p className="max-w-xs text-center leading-relaxed text-slate-600">
                 The demo server isn&apos;t answering here.{" "}
                 <a href={`${AUTHORIZER_CONFIG.authorizerURL}/app`} className={link}>
                   Open its login page
                 </a>{" "}
-                or run your own with the Docker command.
+                or use the one you just started.
               </p>
             )}
             {showDemo && !demoFailed ? (
@@ -138,10 +146,54 @@ export default function Integrate() {
               </div>
             ) : null}
           </div>
-        </div>
-      </div>
+        </Step>
 
-      <div className="mt-10 grid gap-8 text-slate-600 md:grid-cols-2">
+        <Step
+          n={3}
+          title="Add it to your app"
+          text="Show the login form in React or Next.js, or check the token in your backend. Your coding agent can do this step too."
+        >
+          <Tabs
+            name="framework"
+            tabs={INTEGRATIONS.map((s) => ({
+              id: s.id,
+              label: s.label,
+              panel: (
+                <>
+                  <div className="flex items-center justify-between gap-4 border-b border-slate-200 py-2.5 pl-5 pr-3">
+                    {s.install ? (
+                      <code tabIndex={0} className="overflow-x-auto whitespace-nowrap font-mono text-[13px] text-blue-800 scrollbar-none">
+                        {s.install}
+                      </code>
+                    ) : (
+                      <span className="text-sm text-slate-600">Let your coding agent set it up</span>
+                    )}
+                    <CopyButton
+                      text={s.install ?? s.code}
+                      label={s.install ? `Copy the ${s.label} install command` : `Copy the ${s.label} setup`}
+                    />
+                  </div>
+                  {s.install && (
+                    <div className="flex items-center justify-between gap-4 border-b border-slate-200 py-2.5 pl-5 pr-3">
+                      <span className="font-mono text-[13px] text-slate-600">{s.file}</span>
+                      <CopyButton text={s.code} label={`Copy ${s.file} for ${s.label}`} />
+                    </div>
+                  )}
+                  <Code className="min-h-[340px]">{s.code}</Code>
+                  <div className="flex justify-between gap-4 border-t border-slate-200 px-5 py-3 text-sm">
+                    <span className="py-1 text-slate-600">{s.install ? "" : s.file}</span>
+                    <a href={s.href} className="py-1 font-semibold text-blue-700 hover:text-blue-800">
+                      {s.linkText ?? `Full ${s.label} guide`}
+                    </a>
+                  </div>
+                </>
+              ),
+            }))}
+          />
+        </Step>
+      </ol>
+
+      <div className="mt-16 grid gap-8 text-slate-600 md:grid-cols-2">
         <p className="leading-relaxed">
           <strong className="font-semibold text-slate-900">APIs.</strong> Use{" "}
           <a href={`${REFS.docs}/core/graphql-api`} className={link}>GraphQL</a>,{" "}
